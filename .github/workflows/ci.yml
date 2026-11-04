@@ -1,0 +1,48 @@
+name: CI
+
+# Runs on every push to main and on pull requests. NOT scheduled — it only
+# fires when you push, to keep private-repo minutes low. Single cached job:
+# typecheck → lint → build.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Cancel an in-progress run if you push again to the same branch (saves minutes).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: typecheck · build
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Build-time placeholders so `next build` never fails on missing secrets.
+      # Real values live in Vercel; the build only needs these to exist.
+      SESSION_SECRET: "ci-placeholder-session-secret-not-used-in-ci-env-000"
+      DATABASE_URL: "postgresql://ci:ci@localhost:5432/neondb?sslmode=disable"
+      DATABASE_URL_POOLED: "postgresql://ci:ci@localhost:5432/neondb?sslmode=disable"
+      R2_ACCOUNT_ID: "ci-placeholder"
+      R2_ACCESS_KEY_ID: "ci-placeholder"
+      R2_SECRET_ACCESS_KEY: "ci-placeholder"
+      R2_BUCKET_NAME: "ci-placeholder"
+      R2_PUBLIC_URL: "https://placeholder.r2.dev"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build

@@ -1,0 +1,80 @@
+name: Recover stalled generation
+
+# The self-healing heartbeat.
+#
+# Generating a product is a ~1 hour chain of 21 jobs that propagates itself:
+# run-next finishes an image, then calls run-next again. Nothing else drives it.
+# If one link breaks — an instance rolled mid-run, a deploy landed, a self-kick
+# timed out — the product strands on "generating" with shots stuck on "queued"
+# and no way back, because the only thing that advances the queue is a job that
+# is no longer running.
+#
+# /api/hub/jobs/sweep is that way back: it re-queues jobs stranded mid-flight,
+# re-kicks the runner for any store with pending work, and un-sticks CSV imports
+# whose scrape died. It was written for this and had never once been called.
+#
+# Runs on GitHub's scheduler rather than Vercel Cron so it costs no Vercel
+# invocations. The endpoint is safe to over-call: a store whose chain is
+# actively progressing is skipped, so this never double-runs a live batch.
+
+on:
+  schedule:
+    # Every 10 minutes. Long enough not to be noisy, short enough that a broken
+    # chain costs minutes rather than a night.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: hub-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    name: re-kick any stalled queue
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the sweep endpoint
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          RUNNER_SECRET: ${{ secrets.RUNNER_SECRET }}
+        run: |
+          # Skip cleanly rather than fail: an unconfigured repo would otherwise
+          # post a red run every 10 minutes forever.
+          if [ -z "$APP_URL" ] || [ -z "$RUNNER_SECRET" ]; then
+            echo "::notice::Sweep not configured — set the APP_URL and RUNNER_SECRET repository secrets to enable automatic stall recovery."
+            echo "  APP_URL       = https://your-app.vercel.app   (no trailing slash)"
+            echo "  RUNNER_SECRET = the deployed RUNNER_SECRET, or SESSION_SECRET if that is unset"
+            exit 0
+          fi
+
+          code=$(curl -sS -o /tmp/sweep.json -w "%{http_code}" \
+            --max-time 60 \
+            -X POST "$APP_URL/api/hub/jobs/sweep" \
+            -H "Content-Type: application/json" \
+            -H "x-runner-secret: $RUNNER_SECRET" \
+            -d '{}')
+
+          echo "HTTP $code"
+          cat /tmp/sweep.json
+          echo
+
+          if [ "$code" = "403" ]; then
+            echo "::error::Rejected — RUNNER_SECRET does not match the deployed value."
+            exit 1
+          fi
+          if [ "$code" != "200" ]; then
+            echo "::error::Sweep failed with HTTP $code"
+            exit 1
+          fi
+
+          # Surface what it actually did, so a recovering queue is visible in the
+          # run list without opening the logs.
+          node -e '
+            const r = require("/tmp/sweep.json");
+            const kicked = (r.kicked || []).length;
+            const skipped = (r.skipped || []).length;
+            const recovered = r.imports?.recovered ?? 0;
+            console.log(`stores kicked: ${kicked} · already progressing: ${skipped} · imports recovered: ${recovered}`);
+            if (kicked || recovered) console.log("::notice::Recovered stalled work");
+          '

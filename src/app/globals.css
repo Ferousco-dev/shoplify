@@ -1,0 +1,254 @@
+/* === Alivio Plus brand fonts ===
+ * Removed @imports here in favour of <link> tags in app/layout.tsx — the
+ * link tags load earlier (no PostCSS round-trip), can use `display=swap`
+ * with `onLoad` to defer non-critical text fonts, and let us preconnect
+ * Google Fonts before the stylesheet fires.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "../components/brand/mascotMotion.css";
+
+:root {
+  /* Testflow design system brand tokens */
+  --brand-ink: #1b4332;
+  --brand-indigo: #4a35f0;
+  --brand-lime: #d6e87c;
+  --brand-lavender: #e9e5fb;
+  --brand-sage: #e4ebdd;
+  --brand-cream: #f6f4ee;
+  --sidebar-w: 276px;
+
+  --flo-ink: var(--brand-ink, #1b4332);
+  --flo-accent: var(--brand-indigo, #4a35f0);
+  --flo-hi: var(--brand-lime, #d6e87c);
+  --flo-body: var(--brand-lavender, #e9e5fb);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-background text-text-primary antialiased;
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  border-color: theme("colors.border");
+}
+
+::selection {
+  background-color: #aecfa8;
+}
+
+/* === Mobile / a11y guards === */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+@media (min-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: inherit;
+  }
+}
+
+/* Safe-area utilities */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
+.pl-safe {
+  padding-left: max(env(safe-area-inset-left), 0px);
+}
+.pr-safe {
+  padding-right: max(env(safe-area-inset-right), 0px);
+}
+
+/* === Brand decorative elements === */
+.soft-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.organic-blob {
+  position: absolute;
+  z-index: -1;
+  filter: blur(80px);
+  opacity: 0.15;
+  border-radius: 100%;
+}
+
+/* Material Symbols base settings */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  vertical-align: middle;
+}
+.material-symbols-outlined.filled {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+.material-symbols-outlined:not([data-loaded]) {
+  visibility: visible;
+}
+
+/* Material Symbols is a VARIABLE font, so FILL is an axis that can be animated —
+   an icon genuinely morphs from outline to solid rather than swapping glyphs.
+   The inline style sets font-variation-settings, so the transition has to name
+   that property explicitly. */
+.material-symbols-outlined {
+  transition:
+    font-variation-settings 220ms cubic-bezier(0.2, 0, 0.2, 1),
+    transform 220ms cubic-bezier(0.2, 0, 0.2, 1),
+    color 150ms ease;
+}
+
+/* Honour the OS "reduce motion" setting everywhere. Nothing in this app conveys
+   meaning through movement, so animation can be dropped wholesale — vestibular
+   disorders are common among the people this product is built for. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === Legacy component classes (kept for un-migrated pages) === */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-on-primary hover:opacity-90 shadow-sm;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-text-muted hover:text-primary hover:bg-surface-variant/40;
+  }
+  .btn-outline {
+    @apply btn border border-primary bg-transparent text-primary hover:bg-primary/5;
+  }
+  .input {
+    @apply w-full rounded-lg border border-border bg-surface-container-low px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .card {
+    @apply rounded-2xl sm:rounded-3xl border border-border/40 bg-warm-white p-6 shadow-card;
+  }
+}
+
+
+/* === Showcase gallery (client-facing lookbook) === */
+.showcase-hero {
+  background: linear-gradient(135deg, #FFFDF7 0%, #F6EFDE 100%);
+  border: 1px solid rgba(20, 65, 60, 0.08);
+}
+/* "Soft Hours at Home" — a slow ambient bloom of the three brand pastels behind
+   the hero. Purely decorative, and switched off for reduced-motion below. */
+.showcase-wash {
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(38% 44% at 22% 30%, rgba(225, 194, 236, 0.55), transparent 70%),
+    radial-gradient(34% 40% at 82% 24%, rgba(200, 224, 228, 0.55), transparent 70%),
+    radial-gradient(40% 46% at 60% 88%, rgba(255, 176, 205, 0.42), transparent 70%);
+  filter: blur(20px);
+  animation: showcase-drift 22s ease-in-out infinite alternate;
+}
+@keyframes showcase-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to   { transform: translate3d(4%, 3%, 0) scale(1.08); }
+}
+.showcase-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.showcase-hero-frame {
+  box-shadow: 0 24px 60px -24px rgba(20, 65, 60, 0.4);
+  border: 3px solid #FFFDF7;
+}
+.showcase-cell {
+  outline: none;
+}
+.showcase-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--tint, transparent);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+.showcase-cell:hover::after,
+.showcase-cell:focus-visible::after {
+  opacity: 1;
+}
+.showcase-cell:focus-visible {
+  box-shadow: 0 0 0 3px rgba(20, 65, 60, 0.35);
+}
+.showcase-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1.4rem 0.75rem 0.6rem;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(to top, rgba(20, 65, 60, 0.72), transparent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.showcase-cell:hover .showcase-cap,
+.showcase-cell:focus-visible .showcase-cap {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* The app commits to a single warm "Soft Hours at Home" light world — there is
+   no dark theme anywhere else in it, so the showcase stays light too. Handling
+   dark here would flip only the hero and leave the rest light. */
+@media (prefers-reduced-motion: reduce) {
+  .showcase-wash { animation: none; }
+}

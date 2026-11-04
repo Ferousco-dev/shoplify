@@ -1,0 +1,1479 @@
+"EXAMPLE","TEST","JSON PROMPT","HIGGSFIELD PROMPT","AIRTABLE AND MODEL LOCKS",""
+"","","{
+  ""template_info"": {
+    ""name"": ""ecommerce_turntable_set_cream"",
+    ""version"": ""1.0"",
+    ""description"": ""7-image standard ecommerce set: 4 fixed-position rotation angles + 3 macro detail crops, single locked cream background/lighting system""
+  },
+  ""canvas_specs"": {
+    ""width"": 1792,
+    ""height"": 2400,
+    ""aspect_ratio"": ""0.7467:1"",
+    ""color_space"": ""RGB""
+  },
+  ""shared_staging_lock"": {
+    ""rule"": ""MANDATORY — identical across shots 1-4 (the four rotation angles). Only the product's rotation changes between these four; every other staging value is fixed and must not vary."",
+    ""background_color_hex"": ""#F3EDDD"",
+    ""background_type"": ""flat_solid_with_extremely_subtle_soft_vignette"",
+    ""product_position"": {
+      ""horizontal_center"": ""50% of canvas width, dead center"",
+      ""vertical_anchor"": ""base of product sits at approximately 78% down the canvas height (consistent ground line across all 4 shots)"",
+      ""product_height_in_frame"": ""approximately 62% of canvas height"",
+      ""scale_note"": ""product must render at pixel-identical size and position across shots 1-4 — no zoom drift, no vertical drift, no horizontal drift""
+    },
+    ""camera"": {
+      ""angle"": ""eye-level, straight-on camera height, no tilt up or down"",
+      ""lens_feel"": ""flat product-catalogue perspective, minimal lens distortion, not wide-angle""
+    },
+    ""lighting"": {
+      ""type"": ""soft even studio lighting from slightly above-front"",
+      ""shadow"": ""soft, short, contact shadow directly beneath product, consistent direction and softness across all 4 shots""
+    }
+  },
+  ""product_source_lock"": {
+    ""rule"": ""CRITICAL — Use ONLY the attached manufacturer/supplier reference images as the source for every visual detail of the product: shape, proportions, button placement, screen layout and readout, port locations, label text and placement, materials, colour, and finish. Do not invent, add, remove, or alter any element not clearly visible in the reference images. Where a reference image doesn't clearly show a given angle, infer only from what IS visible across the reference set — never fabricate new design details."",
+    ""fields"": {
+      ""weight"": ""{{Airtable.weight}}"",
+      ""height"": ""{{Airtable.height}}"",
+      ""width"": ""{{Airtable.width}}"",
+      ""length"": ""{{Airtable.length}}""
+    }
+  },
+  ""shots"": [
+    { ""id"": ""shot_1_front"", ""type"": ""rotation_angle"", ""rotation"": ""0° — straight-on front view, screen and label facing camera directly"" },
+    { ""id"": ""shot_2_angle_left"", ""type"": ""rotation_angle"", ""rotation"": ""45° rotated left (counter-clockwise) from front, showing front face and left side"" },
+    { ""id"": ""shot_3_angle_right"", ""type"": ""rotation_angle"", ""rotation"": ""45° rotated right (clockwise) from front, showing front face and right side"" },
+    { ""id"": ""shot_4_back"", ""type"": ""rotation_angle"", ""rotation"": ""180° — straight-on back view"" },
+    
+  ""text_overlay"": { ""present"": false },
+  ""style"": ""clean, precise, catalogue-standard ecommerce product photography, no clutter, no props beyond what is specified per shot, no colours beyond the locked cream background and the product's own true-to-reference colouring""
+}","Standard ecommerce product photography, 2000x2000 square canvas. Flat cream background (#F3EDDD) with an extremely subtle soft vignette, no visible gradient banding, no texture.
+
+PRODUCT LOCK (non-negotiable, CRITICAL): Use ONLY the attached manufacturer reference image(s) as the source for every visual detail of the product — shape, proportions, controls, screen/display, ports, label text and exact placement, materials, colour, finish. Do not invent, add, remove, or alter any element not clearly visible in the reference images. Stay strictly true to the reference — this is the most important rule in this prompt.
+
+STAGING LOCK (non-negotiable — must match shots 2, 3, and 4 exactly): Product centered horizontally at dead-center of frame. Base of product sits at approximately 78% down the canvas height. Product height fills approximately 62% of canvas height. Eye-level camera, no upward or downward tilt, flat catalogue-style perspective with minimal lens distortion. This exact position and scale must be identical across all four rotation shots so the product does not appear to shift, zoom, or drift between them.
+
+ROTATION: 0° — straight-on front view, primary face of the product directly toward camera.
+
+LIGHTING: Soft even studio lighting from slightly above-front. Soft, short, contact shadow directly beneath the product.
+
+STYLE: Clean, precise, catalogue-standard ecommerce photography. No props, no additional colours beyond the cream background and the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: invented or altered product details, missing or incorrect label text, product not matching reference images, product off-center, product size inconsistent with other rotation shots, camera tilt, background colour other than #F3EDDD, gradient or textured background, props, hands, text overlays, harsh or multiple shadows, canvas size or aspect ratio other than 2000x2000 square
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","","Standard ecommerce product photography, 2000x2000 square canvas. Flat cream background (#F3EDDD) with an extremely subtle soft vignette, no visible gradient banding, no texture.
+
+PRODUCT LOCK (non-negotiable, CRITICAL): Use ONLY the attached manufacturer reference image(s) as the source for every visual detail of the product, including any label, warranty, or compliance text visible on the back. Do not invent, add, remove, or alter any element not clearly visible in the reference images, and do not fabricate label text that isn't legible in the reference — reproduce exactly what's shown.
+
+STAGING LOCK (non-negotiable — must match shots 1, 2, and 3 exactly): Product centered horizontally at dead-center of frame. Base of product sits at approximately 78% down the canvas height. Product height fills approximately 62% of canvas height. Eye-level camera, no upward or downward tilt, flat catalogue-style perspective with minimal lens distortion. This exact position and scale must be identical across all four rotation shots.
+
+ROTATION: 180° — straight-on back view.
+
+LIGHTING: Soft even studio lighting from slightly above-front, identical to shots 1, 2, and 3. Soft, short, contact shadow directly beneath the product.
+
+STYLE: Clean, precise, catalogue-standard ecommerce photography. No props, no additional colours beyond the cream background and the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: invented or altered product details, fabricated or invented label text, product not matching reference images, product off-center, product size or position inconsistent with the other rotation shots, camera tilt, background colour other than #F3EDDD, gradient or textured background, props, hands, text overlays, harsh or multiple shadows, canvas size or aspect ratio other than 2000x2000 square
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","","Standard ecommerce product photography, 2000x2000 square canvas. Flat cream background (#F3EDDD) with an extremely subtle soft vignette, no visible gradient banding, no texture.
+
+PRODUCT LOCK (non-negotiable, CRITICAL): Use ONLY the attached manufacturer reference image(s) as the source for every visual detail of the product. Do not invent, add, remove, or alter any element not clearly visible in the reference images.
+
+STAGING LOCK (non-negotiable — must match shots 1, 3, and 4 exactly): Product centered horizontally at dead-center of frame. Base of product sits at approximately 78% down the canvas height. Product height fills approximately 62% of canvas height. Eye-level camera, no upward or downward tilt, flat catalogue-style perspective with minimal lens distortion. This exact position and scale must be identical across all four rotation shots.
+
+ROTATION: 45° rotated left (counter-clockwise) from front view.
+
+LIGHTING: Soft even studio lighting from slightly above-front, identical to shot 1. Soft, short, contact shadow directly beneath the product.
+
+STYLE: Clean, precise, catalogue-standard ecommerce photography. No props, no additional colours beyond the cream background and the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: invented or altered product details, product not matching reference images, product off-center, product size or position inconsistent with the other rotation shots, camera tilt, background colour other than #F3EDDD, gradient or textured background, props, hands, text overlays, harsh or multiple shadows, canvas size or aspect ratio other than 2000x2000 square
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","","Standard ecommerce product photography, 2000x2000 square canvas. Flat cream background (#F3EDDD) with an extremely subtle soft vignette, no visible gradient banding, no texture.
+
+PRODUCT LOCK (non-negotiable, CRITICAL): Use ONLY the attached manufacturer reference image(s) as the source for every visual detail of the product. Do not invent, add, remove, or alter any element not clearly visible in the reference images.
+
+STAGING LOCK (non-negotiable — must match shots 1, 2, and 4 exactly): Product centered horizontally at dead-center of frame. Base of product sits at approximately 78% down the canvas height. Product height fills approximately 62% of canvas height. Eye-level camera, no upward or downward tilt, flat catalogue-style perspective with minimal lens distortion. This exact position and scale must be identical across all four rotation shots.
+
+ROTATION: 45° rotated right (clockwise) from front view.
+
+LIGHTING: Soft even studio lighting from slightly above-front, identical to shots 1 and 2. Soft, short, contact shadow directly beneath the product.
+
+STYLE: Clean, precise, catalogue-standard ecommerce photography. No props, no additional colours beyond the cream background and the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: invented or altered product details, product not matching reference images, product off-center, product size or position inconsistent with the other rotation shots, camera tilt, background colour other than #F3EDDD, gradient or textured background, props, hands, text overlays, harsh or multiple shadows, canvas size or aspect ratio other than 2000x2000 square
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","{
+  ""template_info"": {
+    ""name"": ""ecommerce_turntable_set_cream"",
+    ""version"": ""1.1"",
+    ""description"": ""Generic reusable 7-image standard ecommerce set: 4 fixed-position rotation angles + 3 macro detail crops, single locked cream background/lighting system. Product-agnostic — works across any product category.""
+  },
+  ""canvas_specs"": {
+    ""width"": 1792,
+    ""height"": 2400,
+    ""aspect_ratio"": ""0.7467:1"",
+    ""color_space"": ""RGB""
+  },
+  ""shared_staging_lock"": {
+    ""rule"": ""MANDATORY — identical across shots 1-4 (the four rotation angles). Only the product's rotation changes between these four; every other staging value is fixed and must not vary."",
+    ""background_color_hex"": ""#F3EDDD"",
+    ""background_type"": ""flat_solid_with_extremely_subtle_soft_vignette"",
+    ""product_position"": {
+      ""horizontal_center"": ""50% of canvas width, dead center"",
+      ""vertical_anchor"": ""base of product sits at approximately 78% down the canvas height (consistent ground line across all 4 shots)"",
+      ""product_height_in_frame"": ""approximately 62% of canvas height"",
+      ""scale_note"": ""product must render at pixel-identical size and position across shots 1-4 — no zoom drift, no vertical drift, no horizontal drift""
+    },
+    ""camera"": {
+      ""angle"": ""eye-level, straight-on camera height, no tilt up or down"",
+      ""lens_feel"": ""flat product-catalogue perspective, minimal lens distortion, not wide-angle""
+    },
+    ""lighting"": {
+      ""type"": ""soft even studio lighting from slightly above-front"",
+      ""shadow"": ""soft, short, contact shadow directly beneath product, consistent direction and softness across all 4 shots""
+    }
+  },
+  ""product_source_lock"": {
+    ""rule"": ""CRITICAL — Use ONLY the attached manufacturer/supplier reference image(s) as the source for every visual detail of the product: shape, proportions, controls, screen/display, ports, label text and placement, materials, colour, and finish. Do not invent, add, remove, or alter any element not clearly visible in the reference images. Where a reference image doesn't clearly show a given angle, infer only from what IS visible across the reference set — never fabricate new design details."",
+    ""fields"": {
+      ""weight"": ""{{Airtable.weight}}"",
+      ""height"": ""{{Airtable.height}}"",
+      ""width"": ""{{Airtable.width}}"",
+      ""length"": ""{{Airtable.length}}""
+    }
+  },
+  ""shots"": [
+    { ""id"": ""shot_1_front"", ""type"": ""rotation_angle"", ""rotation"": ""0° — straight-on front view"" },
+    { ""id"": ""shot_2_angle_left"", ""type"": ""rotation_angle"", ""rotation"": ""45° rotated left (counter-clockwise) from front"" },
+    { ""id"": ""shot_3_angle_right"", ""type"": ""rotation_angle"", ""rotation"": ""45° rotated right (clockwise) from front"" },
+    { ""id"": ""shot_4_back"", ""type"": ""rotation_angle"", ""rotation"": ""180° — straight-on back view"" },
+    { ""id"": ""shot_5_detail_1"", ""type"": ""macro_detail"", ""subject"": ""generic — select the most visually significant functional or design detail visible in the attached reference images (e.g. a control, mechanism, texture, or distinguishing feature), background/lighting locked"", ""background"": ""same cream #F3EDDD, same lighting system, tight macro crop, no full product silhouette in frame"" },
+    { ""id"": ""shot_6_detail_2"", ""type"": ""macro_detail"", ""subject"": ""generic — select a second distinct visually significant detail different from shot 5, drawing on reference images and any Airtable product copy provided for context on what's worth highlighting"", ""background"": ""same cream #F3EDDD, same lighting system, tight macro crop, no full product silhouette in frame"" },
+    { ""id"": ""shot_7_detail_3"", ""type"": ""macro_detail"", ""subject"": ""generic — select a third distinct visually significant detail different from shots 5 and 6 (e.g. full kit/contents layout if applicable, a texture/material close-up, or another standout feature)"", ""background"": ""same cream #F3EDDD, same lighting system as shots 1-4, or a natural extension of it (e.g. overhead crop if showing kit contents), tight macro crop"" }
+  ],
+  ""text_overlay"": { ""present"": false },
+  ""style"": ""clean, precise, catalogue-standard ecommerce product photography, no clutter, no invented props, no colours beyond the locked cream background and the product's own true-to-reference colouring""
+}","Standard ecommerce macro detail photography, 2000x2000 square canvas — same canvas size as shots 1–4. Flat cream background (#F3EDDD) with an extremely subtle soft vignette, no visible gradient banding, no texture, matching shots 1–4.
+
+PRODUCT LOCK (non-negotiable, CRITICAL): Use ONLY the attached manufacturer reference image(s) as the source for every visual detail. Do not invent, add, remove, or alter any element not clearly visible in the reference images.
+
+SUBJECT SELECTION: Identify the single most visually significant functional or design detail of this product from the attached reference images — this could be a control, a mechanism, a texture, a material finish, or any other distinguishing feature that's clearly visible in the reference set. Use any attached Airtable product copy as context for what feature is worth highlighting, if provided. Do not invent a detail that isn't present in the reference images.
+
+COMPOSITION: Tight macro close-up crop of the selected detail, framed within the full 2000x2000 square canvas (the crop is achieved by how close the subject sits in frame, not by changing canvas dimensions). No full product silhouette in frame — this is a cropped detail shot. Soft even studio lighting matching shots 1–4, soft natural shadow.
+
+STYLE: Clean, precise, catalogue-standard macro product detail photography. No invented props, no additional colours beyond the cream background and the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: invented or altered product details, detail inconsistent with reference image, full product silhouette (must be cropped detail), background colour other than #F3EDDD, gradient or textured background, props, hands unless naturally part of demonstrating the detail, text overlays, harsh or multiple shadows, canvas size or aspect ratio other than 2000x2000 square
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","","Standard ecommerce macro detail photography, 2000x2000 square canvas — same canvas size as shots 1–4. Flat cream background (#F3EDDD) with an extremely subtle soft vignette, no visible gradient banding, no texture, matching shots 1–4.
+
+PRODUCT LOCK (non-negotiable, CRITICAL): Use ONLY the attached manufacturer reference image(s) as the source for every visual detail. Do not invent, add, remove, or alter any element not clearly visible in the reference images.
+
+SUBJECT SELECTION: Identify a second visually significant detail of this product, distinct from whatever was selected for the previous detail shot — drawing on the attached reference images and any Airtable product copy provided for context. Do not invent a detail that isn't present in the reference images.
+
+COMPOSITION: Tight macro close-up crop of the selected detail, framed within the full 2000x2000 square canvas (the crop is achieved by how close the subject sits in frame, not by changing canvas dimensions). No full product silhouette in frame. Soft even studio lighting matching shots 1–4, soft natural shadow.
+
+STYLE: Clean, precise, catalogue-standard macro product detail photography. No invented props, no additional colours beyond the cream background and the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: invented or altered product details, detail inconsistent with reference image, repeating the same detail as another shot in this set, full product silhouette (must be cropped detail), background colour other than #F3EDDD, gradient or textured background, props, hands unless naturally part of demonstrating the detail, text overlays, harsh or multiple shadows, canvas size or aspect ratio other than 2000x2000 square
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","","Standard ecommerce macro detail photography, 2000x2000 square canvas — same canvas size as shots 1–4. Flat cream background (#F3EDDD) with an extremely subtle soft vignette, matching the lighting approach of shots 1–4, adapted if a closer-overhead framing suits the selected subject better (still within the same square canvas dimensions).
+
+PRODUCT LOCK (non-negotiable, CRITICAL): Use ONLY the attached manufacturer reference image(s) as the source for every visual detail. Do not invent, add, remove, or alter any element not clearly visible in the reference images.
+
+SUBJECT SELECTION: Identify a third visually significant detail of this product, distinct from the previous two detail shots — this could be a full accessory/kit layout if the product includes multiple components, a texture/material close-up, or another standout feature visible in the reference images. Use any attached Airtable product copy for context. Do not invent items or details not present in the reference images.
+
+COMPOSITION: Tight macro or close-overhead crop of the selected detail, framed within the full 2000x2000 square canvas. Soft even studio lighting, soft natural shadow, consistent tonal approach with shots 1–6.
+
+STYLE: Clean, precise, catalogue-standard product detail photography. No invented props, no additional colours beyond the reference product's/packaging's true colouring and the cream background where applicable.
+
+NEGATIVE PROMPT: invented or altered details, invented additional items not shown in reference, missing items shown in reference, repeating the same detail as shots 5 or 6, text overlays, harsh or multiple light sources, colour cast inconsistent with reference, canvas size or aspect ratio other than 2000x2000 square
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","{
+  ""template_info"": {
+    ""name"": ""hands_product_closeup_set"",
+    ""version"": ""1.2"",
+    ""description"": ""Hands-only close-up product interaction shots, 3 colour variants, diverse UCG hands, no face, no copy""
+  },
+  ""canvas_specs"": {
+    ""width"": 2000,
+    ""height"": 2000,
+    ""aspect_ratio"": ""1:1"",
+    ""color_space"": ""RGB""
+  },
+  ""product_lock"": {
+    ""source"": ""attached supplier reference image(s)"",
+    ""rule"": ""exact product source — do not redesign, restyle, recolour, relabel, or invent any detail not visible in the reference""
+  },
+  ""product_dimension_lock"": {
+    ""rule"": ""render at true scale relative to the hands in frame, using hand/finger size as the scale reference"",
+    ""fields"": {
+      ""weight"": ""{{Airtable.weight}}"",
+      ""height"": ""{{Airtable.height}}"",
+      ""width"": ""{{Airtable.width}}"",
+      ""length"": ""{{Airtable.length}}""
+    }
+  },
+  ""anatomical_plausibility_lock"": {
+    ""rule"": ""MANDATORY for any pose involving two hands — both hands must belong to a single natural human body position. Only generate a grip/gesture combination that one real person could physically perform on themselves or on a held object with two hands at once. No impossible wrist angles, no hands positioned as if from two different bodies, no reach that a real arm/shoulder could not achieve. If uncertain whether a two-hand pose is physically achievable, simplify to a more clearly natural grip rather than a more elaborate one.""
+  },
+  ""variant_locked_mapping"": {
+    ""rule"": ""This exact background / nail polish / ethnicity combination is locked for this template family — always use this mapping, never mix and match"",
+    ""table"": [
+      { ""background"": ""brand_blue_#CBE4E8"", ""nail_polish"": ""brand_pink_#FFC1D6"", ""ethnicity_skin_tone"": ""Caucasian / fair skin tone"" },
+      { ""background"": ""brand_pink_#FFC1D6"", ""nail_polish"": ""brand_purple_#E5D2EE"", ""ethnicity_skin_tone"": ""Black / deep-rich skin tone"" },
+      { ""background"": ""brand_purple_#E5D2EE"", ""nail_polish"": ""brand_blue_#CBE4E8"", ""ethnicity_skin_tone"": ""Asian or Indian / medium-tan skin tone"" }
+    ]
+  },
+  ""text_overlay"": {
+    ""present"": false
+  },
+  ""variants"": [
+    {
+      ""id"": ""variant_blue"",
+      ""background_color_hex"": ""#CBE4E8"",
+      ""nail_polish_color"": ""brand pink (#FFC1D6)"",
+      ""ethnicity"": ""Caucasian, fair skin tone"",
+      ""pose"": ""one hand, holding the device at a dynamic diagonal angle, thumb resting near the control area as if adjusting intensity — single-hand dynamic grip crop""
+    },
+    {
+      ""id"": ""variant_pink"",
+      ""background_color_hex"": ""#FFC1D6"",
+      ""nail_polish_color"": ""brand purple (#E5D2EE)"",
+      ""ethnicity"": ""Black, deep-rich skin tone"",
+      ""pose"": ""two hands, adjusting the lead wire connector at the top of the device with one hand while the other cradles/stabilises the device body — natural, physically achievable two-hand grip, dynamic overhead-angled close-up crop""
+    },
+    {
+      ""id"": ""variant_purple"",
+      ""background_color_hex"": ""#E5D2EE"",
+      ""nail_polish_color"": ""brand blue (#CBE4E8)"",
+      ""ethnicity"": ""Asian or Indian, medium-tan skin tone"",
+      ""pose"": ""two hands, one hand holding the device upright and angled, the other hand holding a single electrode pad slightly apart and below, mid-gesture as if about to attach it — natural, physically achievable two-hand interaction, dynamic crop""
+    }
+  ],
+  ""lighting"": ""soft even studio lighting, natural skin highlights, soft grounding shadow where hands/product meet"",
+  ""style"": ""clean, dynamic, close-crop editorial product-in-use aesthetic, no clutter beyond hands and product/accessory, no face or body visible, no additional colours beyond the variant background / natural skin tones / the specified nail polish accent / the product's own true-to-reference colouring""
+}","Square 1:1 close-up product-in-use image. Flat solid brand purple background (#E5D2EE), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image(s) as the exact source for both the device and the electrode pad. Reproduce each item's shape, proportions, buttons, screen, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any detail not visible in the reference.
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render both items at true scale relative to the hands per the Product Specs block below — use natural adult hand/finger proportions as the scale reference.
+
+ANATOMICAL PLAUSIBILITY LOCK (non-negotiable): Both hands must belong to a single natural human body position. Only generate a grip/gesture combination that one real person could physically perform at once — natural wrist angles, natural shoulder/arm reach, both hands positioned as if from the same body. No impossible or physically unachievable hand positioning.
+
+HANDS ONLY — no face, no body: Two hands with Asian or Indian, medium-tan skin tone, nails painted brand blue (#CBE4E8). One hand holds the device upright at a dynamic angle, the other hand holds a single square electrode pad slightly apart and below, mid-gesture as if about to attach it to the device or to skin, both hands in a natural achievable position relative to each other. Dynamic two-hand interaction crop, hands entering from opposite sides of frame, energetic and candid rather than posed. Soft even studio lighting, natural skin highlights, soft grounding shadow.
+
+STYLE: Clean, dynamic, close-crop editorial product-in-use aesthetic. No face or body visible. No additional colours beyond brand purple background / natural skin tone / brand blue nail polish / the products' own true-to-reference colouring.
+
+NEGATIVE PROMPT: skin tone other than Asian/Indian medium-tan, physically impossible or unnatural two-hand pose, hands appearing to belong to two different bodies, face or body visible, product scale inconsistent with stated Product Specs, static or stiff hand pose, nail polish colour other than brand blue (#CBE4E8), oval or circular electrode pad if reference shows square, reimagined or restyled product, invented product text or logos, product recoloured from reference, product shape inconsistent with reference image, background colour other than #E5D2EE, gradient background, text or overlays, harsh shadows
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","","Square 1:1 close-up product-in-use image. Flat solid brand blue background (#CBE4E8), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image as the exact product source. Reproduce the product's shape, proportions, buttons, screen, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference.
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render the product at true scale relative to the hand per the Product Specs block below — use natural adult hand/finger proportions as the scale reference.
+
+HAND ONLY — no face, no body: One hand with Caucasian, fair skin tone, nails painted brand pink (#FFC1D6). Hand grips the device at a dynamic diagonal angle, wrist slightly rotated, thumb resting near the control area as if actively adjusting intensity. Single-hand dynamic grip, entering from the right side of frame at an angle, energetic and candid rather than posed. Soft even studio lighting, natural skin highlights, soft grounding shadow.
+
+STYLE: Clean, dynamic, close-crop editorial product-in-use aesthetic. No face or body visible. No additional colours beyond brand blue background / natural skin tone / brand pink nail polish / the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: skin tone other than Caucasian/fair, face or body visible, product scale inconsistent with stated Product Specs, static or stiff hand pose, nail polish colour other than brand pink (#FFC1D6), reimagined or restyled product, invented product text or logos, product recoloured from reference, product shape inconsistent with reference image, background colour other than #CBE4E8, gradient background, text or overlays, harsh shadows
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","","Square 1:1 close-up product-in-use image. Flat solid brand pink background (#FFC1D6), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image as the exact product source. Reproduce the product's shape, proportions, buttons, screen, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference.
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render the product at true scale relative to the hands per the Product Specs block below — use natural adult hand/finger proportions as the scale reference.
+
+ANATOMICAL PLAUSIBILITY LOCK (non-negotiable): Both hands must belong to a single natural human body position. Only generate a grip/gesture combination that one real person could physically perform on themselves at once — natural wrist angles, natural shoulder/arm reach, both hands positioned as if from the same body. No impossible or physically unachievable hand positioning.
+
+HANDS ONLY — no face, no body: Two hands with Black, deep-rich skin tone, nails painted brand purple (#E5D2EE). One hand cradles and stabilises the device body from below, the other hand reaches up and adjusts the lead wire connector at the top of the device between thumb and forefinger, mid-gesture, both hands in a natural achievable grip. Dynamic overhead-angled close crop, hands entering from bottom of frame at a diagonal, energetic and candid rather than posed. Soft even studio lighting, natural skin highlights, soft grounding shadow.
+
+STYLE: Clean, dynamic, close-crop editorial product-in-use aesthetic. No face or body visible. No additional colours beyond brand pink background / natural skin tone / brand purple nail polish / the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: skin tone other than Black/deep-rich, physically impossible or unnatural two-hand pose, hands appearing to belong to two different bodies, face or body visible, product scale inconsistent with stated Product Specs, static or stiff hand pose, nail polish colour other than brand purple (#E5D2EE), reimagined or restyled product, invented product text or logos, product recoloured from reference, product shape inconsistent with reference image, background colour other than #FFC1D6, gradient background, text or overlays, harsh shadows
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","{
+  ""template_info"": {
+    ""name"": ""kit_flatlay_dynamic_purple"",
+    ""version"": ""1.0"",
+    ""description"": ""Full kit contents flat-lay, dynamic scattered arrangement, flat brand purple background, no copy, no model""
+  },
+  ""canvas_specs"": {
+    ""width"": 2000,
+    ""height"": 2000,
+    ""aspect_ratio"": ""1:1"",
+    ""color_space"": ""RGB""
+  },
+  ""global_theme"": {
+    ""background_type"": ""flat_solid"",
+    ""background_color_hex"": ""#E5D2EE""
+  },
+  ""product_lock"": {
+    ""source"": ""attached supplier reference image(s)"",
+    ""rule"": ""exact product source for every kit item — do not redesign, restyle, recolour, relabel, or invent any detail not visible in the reference""
+  },
+  ""product_dimension_lock"": {
+    ""rule"": ""render every item at true scale relative to each other, no hand/body reference in frame so items must be internally proportion-consistent"",
+    ""fields"": {
+      ""weight"": ""{{Airtable.weight}}"",
+      ""height"": ""{{Airtable.height}}"",
+      ""width"": ""{{Airtable.width}}"",
+      ""length"": ""{{Airtable.length}}""
+    }
+  },
+  ""composition"": {
+    ""layout"": ""dynamic scattered flat-lay, overhead angle, not a rigid grid or centered symmetrical arrangement"",
+    ""items"": [
+      ""black hard-shell carry case, open, positioned upper-left, angled diagonally"",
+      ""device centered, angled diagonally rather than perfectly upright"",
+      ""four square electrode pads, loosely clustered lower-left, slightly overlapping/fanned, not perfectly aligned"",
+      ""two coiled lead wire cable sets (one black/red, one dual red/black), scattered upper-right and mid-right at varying angles"",
+      ""white lead wire cable connecting to pads, draping naturally lower-center"",
+      ""coiled USB charging cable, lower-right, angled diagonally""
+    ],
+    ""arrangement_note"": ""items placed at varied angles and slightly varied distances from center to create visual movement and energy — avoid perfect symmetry, avoid all items parallel to frame edges, avoid evenly-gridded spacing""
+  },
+  ""text_overlay"": {
+    ""present"": false
+  },
+  ""lighting"": ""soft even overhead studio lighting, soft natural contact shadows beneath each item grounding it on the surface"",
+  ""style"": ""clean, dynamic, editorial flat-lay aesthetic, no clutter beyond the kit items themselves, no additional colours beyond brand purple background and the products' own true-to-reference colouring""
+}","Square 1:1 e-commerce flat-lay. Flat solid brand purple background (#E5D2EE), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image(s) as the exact source for every kit item — the carry case, device, electrode pads, lead wire cables, and charging cable. Reproduce each item's shape, proportions, buttons, screen, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any detail not visible in the reference. Do not add any text, logos, patterns, or decorative elements onto any item beyond what appears in the supplied reference image(s).
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render every item at true scale relative to each other per the Product Specs block below. No hand or body is in this frame, so all items must remain internally proportion-consistent — the case, device, pads, and cables must sit in correct relative size to one another as they would in reality.
+
+TEXT CLEARANCE LOCK: No text in this composition — not applicable to this template.
+
+COMPOSITION: Overhead flat-lay, dynamic scattered arrangement — NOT a rigid grid or centered symmetrical layout. Black hard-shell carry case, open, positioned upper-left, angled diagonally rather than square to the frame. Device centered-ish but angled diagonally, not perfectly upright or parallel to the frame edges. Four square electrode pads loosely clustered lower-left, slightly overlapping and fanned at varied angles, not aligned in a neat row or grid. Two coiled lead wire cable sets (one black/red pairing, one dual red/black pairing) scattered across the upper-right and mid-right area at varying angles and rotations. A separate white lead wire cable connects toward the pads, draping naturally through the lower-center. Coiled USB charging cable positioned lower-right, angled diagonally. Every item placed at a distinct angle and varied distance from center to create visual movement and energy — avoid perfect symmetry, avoid items sitting parallel to the frame edges, avoid evenly-spaced grid placement. Soft even overhead studio lighting, soft natural contact shadow beneath each item grounding it on the surface.
+
+STYLE: Clean, dynamic, editorial flat-lay aesthetic with genuine visual energy and movement. No clutter beyond the kit items themselves, no additional props, no colours beyond brand purple background and the products' own true-to-reference colouring.
+
+NEGATIVE PROMPT: rigid grid layout, perfectly symmetrical arrangement, items parallel to frame edges, evenly-spaced or evenly-gridded items, static/flat composition, item scale inconsistent with stated Product Specs, items disproportionate to one another, reimagined or restyled product, invented product text or logos, product recoloured from reference, product shapes inconsistent with reference image, oval or circular electrode pads if reference shows square, background colour other than #E5D2EE, gradient background, text or overlays of any kind, harsh directional shadows, multiple light sources
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","{
+  ""template_info"": {
+    ""name"": ""founder_product_portrait_blue"",
+    ""version"": ""1.0"",
+    ""description"": ""Founder headshot/portrait holding product + accessory in separate hands, direct to camera, flat brand blue background, no copy""
+  },
+  ""canvas_specs"": {
+    ""width"": 2000,
+    ""height"": 2000,
+    ""aspect_ratio"": ""1:1"",
+    ""color_space"": ""RGB""
+  },
+  ""global_theme"": {
+    ""background_type"": ""flat_solid"",
+    ""background_color_hex"": ""#CBE4E8""
+  },
+  ""product_lock"": {
+    ""source"": ""attached supplier reference image(s)"",
+    ""rule"": ""exact product source for both the device and the electrode pad — do not redesign, restyle, recolour, relabel, or invent any detail not visible in the reference""
+  },
+  ""product_dimension_lock"": {
+    ""rule"": ""render both items at true scale relative to the model's hands, using her hands as the scale reference"",
+    ""fields"": {
+      ""weight"": ""{{Airtable.weight}}"",
+      ""height"": ""{{Airtable.height}}"",
+      ""width"": ""{{Airtable.width}}"",
+      ""length"": ""{{Airtable.length}}""
+    }
+  },
+  ""model_lock"": {
+    ""instruction"": ""generate with model in reference images attached"",
+    ""source"": ""attached model reference image(s)"",
+    ""rule"": ""use the exact person shown in the attached reference image — do not generate a different/random person""
+  },
+  ""composition"": {
+    ""layout"": ""chest-up portrait, direct to camera, centered"",
+    ""pose"": ""warm open genuine smile, one hand raised to the side at shoulder height holding a single square electrode pad between thumb and fingers, other hand raised on the opposite side holding the device upright with screen facing camera — items held apart, not together"",
+    ""wardrobe"": ""soft pastel pink zip or quarter-zip top, relaxed casual-comfortable fit"",
+    ""crop"": ""top of head to mid-torso, both hands and both items fully in frame""
+  },
+  ""text_overlay"": {
+    ""present"": false
+  },
+  ""lighting"": ""soft even studio lighting, flattering and warm, no harsh shadows on face"",
+  ""style"": ""warm, genuine, approachable founder-brand portrait aesthetic, no clutter, no additional colours beyond brand blue background and the products' own true-to-reference colouring and natural skin/hair tones""
+}","Square 1:1 founder portrait. Flat solid brand blue background (#CBE4E8), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image(s) as the exact product source for both the device and the electrode pad. Reproduce each item's shape, proportions, buttons, screen, display readout, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference. Do not add any text, logos, patterns, or decorative elements onto either item beyond what appears in the supplied reference image(s).
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render both items at true scale relative to the model's hands per the Product Specs block below — use her hand size as the visible scale reference. Neither item should appear oversized or undersized against her hands and fingers.
+
+MODEL LOCK (non-negotiable): Generate with model in reference images attached. Use the exact person shown in the attached model reference image — do not generate a different or random person, do not reimagine her features, face, skin tone, or hair. This is a founder shot.
+
+TEXT CLEARANCE LOCK: No text in this composition — not applicable to this template.
+
+COMPOSITION: Chest-up portrait, direct to camera, centered in frame. Warm, open, genuine smile, direct eye contact with camera. Different pose from the pink-background portrait: one hand raised to the side at shoulder height, holding a single square electrode pad delicately between thumb and fingertips; other hand raised on the opposite side, holding the device upright with the screen and brand label facing camera, clearly visible. Both items held apart from each other (not centered together), one on each side of the face, at roughly symmetrical height. Wardrobe: soft pastel pink quarter-zip or zip top, relaxed and casual-comfortable fit. Crop from top of head to mid-torso, both hands and both items fully inside the frame with no cropping. Soft even studio lighting, warm and flattering, no harsh shadows on the face.
+
+STYLE: Warm, genuine, approachable founder-brand portrait aesthetic. Natural, unposed-feeling smile — not stiff or overly commercial. No clutter, no props beyond the two product items, no colours beyond brand blue background / the products' own true-to-reference colouring / natural skin and hair tones / soft pastel pink wardrobe.
+
+NEGATIVE PROMPT: random or generic person not matching attached model reference image, either item cropped or partially out of frame, item scale inconsistent with stated Product Specs, items overlapping or obscuring face, items held together/centered instead of apart, stiff or artificial expression, harsh shadows on face, reimagined or restyled product, invented product text or logos, product recoloured from reference, product shape or display readout inconsistent with reference image, background colour other than #CBE4E8, gradient background, additional props, second person, visible text or overlays
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---"," Shopify's native product object uses weight, height, width, length, 1× product reference image + 1× Michelle model reference image",""
+"","","{
+  ""template_info"": {
+    ""name"": ""founder_product_portrait_pink"",
+    ""version"": ""1.1"",
+    ""description"": ""Founder headshot/portrait holding product, direct to camera, flat brand pink background, no copy""
+  },
+  ""canvas_specs"": {
+    ""width"": 2000,
+    ""height"": 2000,
+    ""aspect_ratio"": ""1:1"",
+    ""color_space"": ""RGB""
+  },
+  ""global_theme"": {
+    ""background_type"": ""flat_solid"",
+    ""background_color_hex"": ""#FFC1D6""
+  },
+  ""product_lock"": {
+    ""source"": ""attached supplier reference image"",
+    ""rule"": ""exact product source — do not redesign, restyle, recolour, relabel, or invent any detail not visible in the reference""
+  },
+  ""product_dimension_lock"": {
+    ""rule"": ""render at true scale relative to the model's hands, using her hands as the scale reference"",
+    ""fields"": {
+      ""weight"": ""{{Airtable.weight}}"",
+      ""height"": ""{{Airtable.height}}"",
+      ""width"": ""{{Airtable.width}}"",
+      ""length"": ""{{Airtable.length}}""
+    }
+  },
+  ""model_lock"": {
+    ""instruction"": ""generate with model in reference images attached"",
+    ""source"": ""attached model reference image(s)"",
+    ""rule"": ""use the exact person shown in the attached reference image — do not generate a different/random person""
+  },
+  ""composition"": {
+    ""layout"": ""chest-up portrait, direct to camera, centered"",
+    ""pose"": ""warm open genuine smile, both hands raised holding product at chest/collarbone height, centered in frame, screen facing camera"",
+    ""wardrobe"": ""soft pastel pink zip or quarter-zip top, relaxed casual-comfortable fit"",
+    ""crop"": ""top of head to mid-torso, hands and product fully in frame""
+  },
+  ""text_overlay"": {
+    ""present"": false
+  },
+  ""lighting"": ""soft even studio lighting, flattering and warm, no harsh shadows on face"",
+  ""style"": ""warm, genuine, approachable founder-brand portrait aesthetic, no clutter, no additional colours beyond brand pink background and the product's own true-to-reference colouring and natural skin/hair tones""
+}","Square 1:1 founder portrait. Flat solid brand pink background (#FFC1D6), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image as the exact product source. Reproduce the product's shape, proportions, buttons, screen, display readout, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference. Do not add any text, logos, patterns, or decorative elements onto the product itself beyond what appears in the supplied reference image.
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render the product at true scale relative to the model's hands per the Product Specs block below — use her hand size as the visible scale reference. The device must not appear oversized or undersized against her hands and fingers.
+
+MODEL LOCK (non-negotiable): Generate with model in reference images attached. Use the exact person shown in the attached model reference image — do not generate a different or random person, do not reimagine her features, face, skin tone, or hair. This is a founder shot.
+
+TEXT CLEARANCE LOCK: No text in this composition — not applicable to this template.
+
+COMPOSITION: Chest-up portrait, direct to camera, centered in frame. Warm, open, genuine smile, direct eye contact with camera. Both hands raised, holding the reference product centered at chest/collarbone height, fingers wrapped naturally around the sides of the device, screen and brand label facing camera and clearly visible. Wardrobe: soft pastel pink quarter-zip or zip top, relaxed and casual-comfortable fit. Crop from top of head to mid-torso, hands and product fully inside the frame with no cropping of the product. Soft even studio lighting, warm and flattering, no harsh shadows on the face.
+
+STYLE: Warm, genuine, approachable founder-brand portrait aesthetic. Natural, unposed-feeling smile — not stiff or overly commercial. No clutter, no props beyond the product, no colours beyond brand pink background / the product's own true-to-reference colouring / natural skin and hair tones / soft pastel pink wardrobe.
+
+NEGATIVE PROMPT: random or generic person not matching attached model reference image, product cropped or partially out of frame, product scale inconsistent with stated Product Specs, product overlapping or obscuring face, stiff or artificial expression, harsh shadows on face, reimagined or restyled product, invented product text or logos, product recoloured from reference, product shape or display readout inconsistent with reference image, background colour other than #FFC1D6, gradient background, additional props, second person, visible text or overlays
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---"," Shopify's native product object uses weight, height, width, length, 1× product reference image + 1× Michelle model reference image",""
+"","","{
+  ""template_info"": {
+    ""name"": ""product_hero_floating_gradient"",
+    ""version"": ""1.0"",
+    ""description"": ""Simple ecommerce hero shot — floating product, soft gradient background, no copy, no props""
+  },
+  ""canvas_specs"": {
+    ""width"": 2000,
+    ""height"": 2000,
+    ""aspect_ratio"": ""1:1"",
+    ""color_space"": ""RGB""
+  },
+  ""global_theme"": {
+    ""background_type"": ""soft_multi_tone_gradient"",
+    ""background_colors"": [""#CBE4E8"", ""#E5D2EE"", ""#FFC1D6""],
+    ""background_note"": ""Exception to standard flat-colour rule — this template only uses a soft diagonal blend of brand sky blue, brand purple, and brand pink. No other template should use a gradient unless explicitly instructed.""
+  },
+  ""product_lock"": {
+    ""source"": ""attached supplier reference image"",
+    ""rule"": ""exact product source — do not redesign, restyle, recolour, relabel, or invent any detail not visible in the reference""
+  },
+  ""product_dimension_lock"": {
+    ""rule"": ""render at true scale, no reference object in frame so scale is self-contained — proportions must stay internally consistent with real device dimensions"",
+    ""fields"": {
+      ""weight"": ""{{Airtable.weight}}"",
+      ""height"": ""{{Airtable.height}}"",
+      ""width"": ""{{Airtable.width}}"",
+      ""length"": ""{{Airtable.length}}""
+    }
+  },
+  ""composition"": {
+    ""layout"": ""single centered hero product, floating, no props, no text, no hands"",
+    ""angle"": ""3/4 angle, screen and label clearly visible"",
+    ""position"": ""vertically centered, slightly above frame-center"",
+    ""shadow"": ""soft diffused contact shadow directly beneath product, implying it is floating just above a surface"",
+    ""lighting"": ""soft diffused studio light, gentle highlight along the product edge, no harsh reflections""
+  },
+  ""text_overlay"": {
+    ""present"": false
+  },
+  ""style"": ""clean, premium, minimal ecommerce hero aesthetic, no clutter, no additional colours beyond the gradient background and the product's own true-to-reference colouring""
+}","Square 1:1 e-commerce hero product image. Background: soft three-zone radial-blend gradient on a sky blue base — sky blue (#C7E4E8) anchors the top-left and bottom-right corners, brand purple (#CFACEC) blooms outward from the top-right corner, and brand pink (#FCB6CE) blooms outward from the bottom-left corner, all blending smoothly into each other through the center with no hard edges. This is the one approved exception to the flat-colour background rule, used only for this floating hero template.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image as the exact product source. Reproduce the product's shape, proportions, buttons, screen, display readout, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference. Do not add any text, logos, patterns, or decorative elements onto the product itself beyond what appears in the supplied reference image.
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render the product at true scale and correct internal proportions per the Product Specs block below. No hand or body is in this frame, so scale must be self-consistent — the device's own proportions (screen size relative to body, button size relative to body) must match its real-world dimensions exactly.
+
+COMPOSITION: Single product, centered, floating in dynamic diagonal space. The product is tilted and rotated strongly clockwise — the top of the device leaning toward the upper-right at roughly a 45° clockwise rotation from vertical, base swinging toward the lower-left, as if caught mid-fall or mid-toss with clockwise spin. This is a stronger, more pronounced clockwise rotation than a subtle tilt — the device reads as clearly diagonal, not near-vertical. Combine this clockwise diagonal tilt with a slight forward 3/4 rotation so the screen and brand label remain visible and readable, not flattened face-on. Energetic, floating-in-motion pose, not a static product-on-a-shelf angle. No props, no hands, no text. Soft diffused contact shadow on the ground plane beneath the product, offset toward the lower-left in the direction of the tilt, implying real gravity and motion. Soft diffused studio lighting with a gentle highlight along the product's edge, no harsh specular reflections, no additional light sources.
+
+STYLE: Clean, premium, minimal ecommerce hero aesthetic. Dynamic, energetic floating pose with clear clockwise rotation. No clutter, no additional props, no colours beyond the three-zone gradient background and the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: counter-clockwise rotation, flat frontal angle, straight-on rotation, near-vertical or only-slightly-tilted product, product parallel to frame edges, static shelf-like pose, flat solid background, hard-edged colour blocks in background, two-tone diagonal split background, linear corner-to-corner gradient, additional props, hands, text, logos, or overlays of any kind, reimagined or restyled product, invented product text or logos, product recoloured from reference, product shape or display readout inconsistent with reference image, harsh reflections, multiple shadows, product touching or resting flush on a visible surface, scale inconsistent with stated Product Specs
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---"," ",""
+"","","{
+  ""template_meta"": {
+    ""template_name"": ""amazon_survey_results_stacked"",
+    ""version"": ""1.1"",
+    ""target_platform"": ""Amazon"",
+    ""canvas_dimensions"": {
+      ""width"": 2000,
+      ""height"": 2000,
+      ""aspect_ratio"": ""1:1""
+    }
+  },
+  ""global_style"": {
+    ""background_color_hex"": ""#fcf6e8"",
+    ""primary_text_color"": ""#14413c"",
+    ""accent_color_hex"": ""#e5d2ee"",
+    ""font_family_style"": ""Nunito"",
+    ""layout_alignment"": ""Left-Aligned Stack""
+  },
+  ""visual_elements"": {
+    ""headline"": {
+      ""text_content"": ""Targeted, medicine-free relief"",
+      ""font_size"": ""Large"",
+      ""font_weight"": ""Bold"",
+      ""position"": {
+        ""x"": ""left_margin"",
+        ""y"": ""top_padding""
+      }
+    },
+    ""data_visualization_stack"": {
+      ""layout_type"": ""vertical_list"",
+      ""spacing"": ""medium"",
+      ""row_background_style"": ""solid_color_rectangle"",
+      ""row_background_color_ref"": ""#e5d2ee"",
+      ""items"": [
+        {
+          ""id"": ""row_1"",
+          ""metric_value"": ""80%"",
+          ""metric_font_size"": ""Extra-Large"",
+          ""metric_font_weight"": ""Extra-Bold"",
+          ""primary_benefit"": ""Acute pain success rate"",
+          ""primary_benefit_size"": ""Large"",
+          ""secondary_context"": ""in targeted therapy sessions"",
+          ""secondary_context_size"": ""Small"",
+          ""layout_flow"": ""horizontal_inline""
+        },
+        {
+          ""id"": ""row_2"",
+          ""metric_value"": ""75%"",
+          ""metric_font_size"": ""Extra-Large"",
+          ""metric_font_weight"": ""Extra-Bold"",
+          ""primary_benefit"": ""Chronic pain success rate"",
+          ""primary_benefit_size"": ""Large"",
+          ""secondary_context"": ""with regular TENS use"",
+          ""secondary_context_size"": ""Small"",
+          ""layout_flow"": ""horizontal_inline""
+        },
+        {
+          ""id"": ""row_3"",
+          ""metric_value"": ""50%"",
+          ""metric_font_size"": ""Extra-Large"",
+          ""metric_font_weight"": ""Extra-Bold"",
+          ""pre_text_label"": ""Average reported"",
+          ""primary_benefit"": ""Pain reduction"",
+          ""primary_benefit_size"": ""Large"",
+          ""layout_flow"": ""stacked_text_right_of_metric""
+        },
+        {
+          ""id"": ""row_4"",
+          ""metric_value"": ""4hrs"",
+          ""metric_font_size"": ""Extra-Large"",
+          ""metric_font_weight"": ""Extra-Bold"",
+          ""pre_text_label"": ""Up to"",
+          ""primary_benefit"": ""Post-session relief"",
+          ""primary_benefit_size"": ""Large"",
+          ""layout_flow"": ""stacked_text_right_of_metric""
+        }
+      ]
+    },
+    ""product_integration"": {
+      ""type"": ""lifestyle_crop"",
+      ""description"": ""One hand holding a white compact TENS device unit, transparent background, soft product glow, sharp contact shadow"",
+      ""position"": ""bottom_right_corner"",
+      ""z_index"": ""foreground"",
+      ""lighting"": ""bright_studio_glow"",
+      ""shadow"": ""sharp_contact_shadow""
+    },
+    ""footer_legal"": {
+      ""text_content"": ""Not medical advice. Follow all instructions included with the device. Speak to your doctor before use if unsure."",
+      ""font_size"": ""Tiny"",
+      ""color"": ""#14413c"",
+      ""position"": ""bottom_center"",
+      ""width"": ""80%"" 
+    }
+  }
+}","Square 1:1 e-commerce infographic product image. Flat solid cream background (#FCF6E8), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier reference image(s) as the exact product source. Reproduce the product's shape, proportions, buttons, screen, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference. Do not add any text, logos, patterns, or decorative elements onto the product itself beyond what appears in the supplied reference image. The product is the only fixed real-world object in the scene; everything else (background, bars, hand, lighting) is generated fresh per this brief.
+
+LAYOUT: Left-aligned vertical stack.
+
+HEADLINE: Bold Nunito, brand dark green (#14413C), top-left, two lines: ""{{copy.headline}}""
+
+STAT STACK: Four horizontal stat bars stacked vertically, medium spacing between each, solid pastel purple fill (#E5D2EE), soft organic rounded corners (not sharp rectangles). Each bar contains, left-aligned:
+- Extra-bold extra-large Nunito stat value in brand dark green (#14413C): ""{{copy.stat_1_value}}"" / ""{{copy.stat_2_value}}"" / ""{{copy.stat_3_value}}"" / ""{{copy.stat_4_value}}""
+- Bold large Nunito primary benefit line, brand dark green (#14413C), inline to the right of the stat: ""{{copy.stat_1_benefit}}"" / ""{{copy.stat_2_benefit}}"" / ""{{copy.stat_3_benefit}}"" / ""{{copy.stat_4_benefit}}""
+- Optional small Nunito secondary context line beneath the benefit, brand dark green (#14413C): ""{{copy.stat_1_context}}"" / ""{{copy.stat_2_context}}"" / ""{{copy.stat_3_context}}"" / ""{{copy.stat_4_context}}"" (omit line if field is blank)
+
+PRODUCT PLACEMENT: Bottom-right corner, overlapping into the lowest stat bar, one hand holding the reference product at a 3/4 angle with screen/label visible, bright soft studio glow, sharp clean contact shadow grounding it against the flat background.
+
+FOOTER: Tiny centered Nunito text, brand dark green (#14413C), ~80% frame width: ""{{copy.legal_disclaimer}}""
+
+STYLE: Clean, minimal, reassuring wellness-brand aesthetic. No clutter, no extra props, no colours beyond cream background / pastel purple bars / brand dark green text / the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: sharp hard-edged rectangular bars, cluttered background, busy prints, logo distortion, text colour other than #14413C, background colour other than #FCF6E8, bar colour other than #E5D2EE, second hand, visible face, gradient background, drop shadow on text, altered/reimagined product, invented product text or logos, product recoloured from reference, product shape inconsistent with reference image
+
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm","Copy placeholders to fill from Airtable:
+{{copy.headline}} · {{copy.stat_1_value}} {{copy.stat_1_benefit}} {{copy.stat_1_context}} · (repeat ×4) · {{copy.legal_disclaimer}}",""
+"","","{
+  ""template_info"": {
+    ""template_name"": ""product_benefit_map_empty"",
+    ""version"": ""1.2.1"",
+    ""target_platform"": ""Amazon"",
+    ""usage"": ""What's In The Box — Inclusions Callout""
+  },
+  ""technical_specs"": {
+    ""canvas_width"": 2000,
+    ""canvas_height"": 2000,
+    ""units"": ""px"",
+    ""aspect_ratio"": ""1:1"",
+    ""dpi"": 300,
+    ""color_mode"": ""RGB""
+  },
+  ""design_system"": {
+    ""color_palette"": {
+      ""background_hex"": ""#ffc1d6"",
+      ""text_primary_hex"": ""#14413c"",
+      ""text_secondary_hex"": ""#14413c"",
+      ""arrow_color_hex"": ""#14413c""
+    },
+    ""typography"": {
+      ""headline_font_style"": ""Nunito Bold"",
+      ""body_font_style"": ""Nunito"",
+      ""font_sizes"": {
+        ""headline"": ""large"",
+        ""sub_headline"": ""medium"",
+        ""feature_title"": ""medium-large"",
+        ""feature_body"": ""small""
+      }
+    },
+    ""layout_grid"": {
+      ""margin_safe_zone"": ""10%"",
+      ""alignment"": ""centered""
+    }
+  },
+  ""content_elements"": {
+    ""header_section"": {
+      ""headline"": {
+        ""text"": ""Everything You Need, Included"",
+        ""position_y"": ""10%"",
+        ""alignment"": ""center""
+      },
+      ""sub_headline"": {
+        ""text"": ""Unbox and go — your complete TENS kit, ready from day one."",
+        ""position_y"": ""18%"",
+        ""alignment"": ""center"",
+        ""width_constraint"": ""80%""
+      }
+    },
+    ""central_subject"": {
+      ""type"": ""product_hero"",
+      ""input_image_reference"": ""TENS_REF.PNG"",
+      ""description"": ""A flat-lay overhead arrangement of the complete TENS kit — the compact white rechargeable TENS device unit at centre, four circular adhesive electrode pads fanned around it, two lead wire connectors draped naturally, and a USB-C charging cable coiled neatly to one side. Clean spacing between each item so every inclusion is clearly visible."",
+      ""pose_requirement"": ""All kit items laid out in a balanced, evenly spaced flat-lay arrangement centred in frame. Use the attached reference image TENS_REF.PNG as the exact product — do NOT generate or reimagine the product, composite it faithfully. No drop shadow beneath any item."",
+      ""position"": {
+        ""x"": ""50%"",
+        ""y"": ""60%"",
+        ""scale"": ""large""
+      }
+    },
+    ""benefit_quadrants"": [
+      {
+        ""id"": ""top_left"",
+        ""title"": ""TENS Unit"",
+        ""description"": ""1 × compact rechargeable device"",
+        ""position"": ""left-center-high"",
+        ""arrow_direction"": ""curved_down_right_pointing_to_tens_unit_in_center""
+      },
+      {
+        ""id"": ""top_right"",
+        ""title"": ""Electrode Pads"",
+        ""description"": ""4 × reusable sticky pads"",
+        ""position"": ""right-center-high"",
+        ""arrow_direction"": ""curved_down_left_pointing_to_pads_top_right_of_center""
+      },
+      {
+        ""id"": ""bottom_left"",
+        ""title"": ""Lead Wires"",
+        ""description"": ""Connect pads directly to the unit"",
+        ""position"": ""left-center-low"",
+        ""arrow_direction"": ""curved_up_right_pointing_to_wires_bottom_left_of_center""
+      },
+      {
+        ""id"": ""bottom_right"",
+        ""title"": ""USB-C Cable"",
+        ""description"": ""Recharge at home or on the go"",
+        ""position"": ""right-center-low"",
+        ""arrow_direction"": ""curved_up_left_pointing_to_cable_bottom_right_of_center""
+      }
+    ]
+  },
+  ""generative_prompt_construction"": {
+    ""instruction"": ""Use the variables below to generate the final image prompt."",
+    ""skeleton_prompt"": ""A clean, high-key product photography advertisement on a #ffc1d6 background. Centred in the image is a flat-lay arrangement of the complete TENS kit — the compact white rechargeable TENS device unit at centre, four circular adhesive electrode pads fanned around it, two lead wire connectors draped naturally, and a USB-C charging cable coiled neatly to one side. Use the attached reference image TENS_REF.PNG as the exact product — do NOT generate or reimagine the product, composite it faithfully into the scene. All kit items are evenly spaced so each inclusion is clearly identifiable. No drop shadows. The lighting is soft and even. Surrounding the kit are four hand-drawn style curved arrows in #14413c, each pointing directly to its corresponding item in the flat-lay. Text layout: The header 'Everything You Need, Included' is at the top in large bold Nunito font, colored #14413c. Below it in medium Nunito: 'Unbox and go — your complete TENS kit, ready from day one.' Four inclusion callouts in #14413c surround the kit — top-left arrow points to TENS unit: 'TENS Unit / 1 × compact rechargeable device' — top-right arrow points to electrode pads: 'Electrode Pads / 4 × reusable sticky pads' — bottom-left arrow points to lead wires: 'Lead Wires / Connect pads directly to the unit' — bottom-right arrow points to USB-C cable: 'USB-C Cable / Recharge at home or on the go.' Inclusion titles are bold medium-large, descriptions are small weight. Overall aesthetic is clean, modern, wellness-focused.""
+  }
+} the electronic pads are square, remove any em dashes in the copy","Square 1:1 e-commerce infographic product image. Flat solid brand pink background (#FFC1D6), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier reference image(s) as the exact product source for every kit item. Reproduce each item's shape, proportions, buttons, screen, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference. Do not add any text, logos, patterns, or decorative elements onto any product item beyond what appears in the supplied reference image. The electrode pads are square (not oval/circular) — composite them faithfully as square pads. The products are the only fixed real-world objects in the scene; everything else (background, arrows, layout, lighting) is generated fresh per this brief.
+
+TEXT CLEARANCE LOCK (non-negotiable): No product item may ever overlap, cross, or cut off any headline, sub-headline, callout title, or callout description text. Every line of copy must remain fully visible and uncropped. Arrows may cross empty background space but must never cross over or terminate on top of any text block. If a product item's flat-lay position would encroach on a text zone, shift that item further from the text or resize the flat-lay arrangement — text always wins the space.
+
+LAYOUT: Centered composition, 10% safe-zone margin on all sides.
+
+HEADER: 
+- Headline, bold large Nunito, brand dark green (#14413C), centered, top of frame: ""{{copy.headline}}""
+- Sub-headline, medium Nunito, brand dark green (#14413C), centered below headline, 80% width constraint, no em dashes: ""{{copy.sub_headline}}""
+
+CENTRAL FLAT-LAY: Centered in frame below the header, a flat-lay overhead arrangement of the complete kit using the attached reference image(s) as the exact products, composited faithfully with no reimagining:
+- Central item: the main device from the reference image
+- Fanned around it: the square adhesive electrode pads from the reference image, evenly spaced
+- Lower-left: lead wire connectors draped naturally, from the reference image
+- Lower-right: charging cable coiled neatly, from the reference image
+All items evenly spaced with clean gaps so each inclusion is clearly identifiable. Soft even lighting. No drop shadow beneath any item.
+
+CALLOUTS: Four hand-drawn-style curved arrows in brand dark green (#14413C), each pointing from its callout text directly to its corresponding kit item, with clear open space between arrow and any text block:
+- Top-left, arrow curves down-right to the central device: bold medium-large Nunito title ""{{copy.item_1_title}}"", small Nunito description below ""{{copy.item_1_description}}"" (no em dashes)
+- Top-right, arrow curves down-left to the electrode pads: bold medium-large Nunito title ""{{copy.item_2_title}}"", small Nunito description below ""{{copy.item_2_description}}"" (no em dashes)
+- Bottom-left, arrow curves up-right to the lead wires: bold medium-large Nunito title ""{{copy.item_3_title}}"", small Nunito description below ""{{copy.item_3_description}}"" (no em dashes)
+- Bottom-right, arrow curves up-left to the charging cable: bold medium-large Nunito title ""{{copy.item_4_title}}"", small Nunito description below ""{{copy.item_4_description}}"" (no em dashes)
+All callout text in brand dark green (#14413C).
+
+STYLE: Clean, high-key, modern, wellness-focused product photography aesthetic. No clutter beyond the specified kit items and arrows, no colours beyond brand pink background / brand dark green text and arrows / the products' own true-to-reference colouring.
+
+NEGATIVE PROMPT: em dashes in any copy, product overlapping text, product cropping or cutting off any copy, arrow crossing over text, oval or circular electrode pads, reimagined or restyled product, invented product text or logos, product recoloured from reference, product shape inconsistent with reference image, drop shadows under kit items, sharp hard-edged elements, cluttered background, busy prints, background colour other than #FFC1D6, text/arrow colour other than #14413C, gradient background
+
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm","Copy placeholders: {{copy.headline}} · {{copy.sub_headline}} · {{copy.item_1_title}} {{copy.item_1_description}} (repeat ×4 for items 2–4)",""
+"","","""{
+    """"template_meta"""": {
+        """"template_name"""": """"feature_showcase_hand_held_v1"""",
+        """"base_resolution"""": """"2000x2000"""",
+        """"aspect_ratio"""": """"1:1"""",
+        """"layout_type"""": """"asymmetrical_balance""""
+    },
+    """"global_parameters"""": {
+        """"background_color_hex"""": """"[INSERT_HEX_CODE (Example: #FFF8F0)]"""",
+        """"background_texture"""": """"[INSERT_TEXTURE_TYPE (Example: smooth_studio_gradient)]"""",
+        """"font_family_primary"""": """"[INSERT_FONT_NAME (Example: Helvetica Neue, Arial, sans-serif)]"""",
+        """"text_color_hex"""": """"[INSERT_HEX_CODE (Example: #333333)]""""
+    },
+    """"scene_composition"""": {
+        """"primary_subject"""": {
+            """"type"""": """"product_placement"""",
+            """"description"""": """"[INSERT_DESCRIPTION (Example: A close-up of a human hand entering from the bottom-right, gently cupping the product.)]"""",
+            """"position"""": {
+                """"x_axis"""": """"right_bottom_quadrant"""",
+                """"y_axis"""": """"bottom_aligned"""",
+                """"scale"""": """"[INSERT_SCALE (Example: 40% of canvas width)]""""
+            },
+            """"variable_input"""": {
+                """"product_image_url"""": """"[INSERT_IMAGE_URL (Example: maxbone_ref.png)]"""",
+                """"hand_skin_tone"""": """"[INSERT_SKIN_TONE (Example: medium)]"""",
+                """"hand_pose"""": """"[INSERT_POSE_NAME (Example: gentle_cupping_hold_from_right)]""""
+            }
+        },
+        """"secondary_subject"""": {
+            """"type"""": """"dynamic_interaction"""",
+            """"description"""": """"[INSERT_DESCRIPTION (Example: A second hand entering from the top-right, interacting with the product features.)]"""",
+            """"position"""": {
+                """"x_axis"""": """"top_right_quadrant"""",
+                """"y_axis"""": """"top_aligned""""
+            },
+            """"visibility"""": true,
+            """"variable_input"""": {
+                """"action_description"""": """"[INSERT_ACTION_DESC (Example: fingers_adjusting_strap_buckle_from_right)]""""
+            }
+        }
+    },
+    """"text_layers"""": [
+        {
+            """"id"""": """"main_headline"""",
+            """"content"""": """"[INSERT_HEADLINE (Example: The Everyday Luxury Harness.)]"""",
+            """"style"""": {
+                """"font_size"""": """"[INSERT_SIZE (Example: medium-large)]"""",
+                """"weight"""": """"[INSERT_WEIGHT (Example: bold, regular, light)]"""",
+                """"alignment"""": """"left"""",
+                """"position_coords"""": {
+                    """"x"""": """"5%"""",
+                    """"y"""": """"10%""""
+                }
+            }
+        },
+        {
+            """"id"""": """"feature_stack_container"""",
+            """"layout"""": """"vertical_list"""",
+            """"position_coords"""": {
+                """"x"""": """"5%"""",
+                """"y"""": """"35%""""
+            },
+            """"gap_spacing"""": """"[INSERT_SPACING (Example: medium)]"""",
+            """"items"""": [
+                {
+                    """"icon_type"""": """"vector_outline"""",
+                    """"icon_description"""": """"[INSERT_ICON_DESC (Example: soft cloud icon)]"""",
+                    """"text_content"""": """"[INSERT_FEATURE_TEXT (Example: Ultra-Soft Neoprene Comfort)]""""
+                },
+                {
+                    """"icon_type"""": """"vector_outline"""",
+                    """"icon_description"""": """"[INSERT_ICON_DESC (Example: adjustable buckle icon)]"""",
+                    """"text_content"""": """"[INSERT_FEATURE_TEXT (Example: Fully Adjustable for Perfect Fit)]""""
+                },
+                {
+                    """"icon_type"""": """"vector_outline"""",
+                    """"icon_description"""": """"[INSERT_ICON_DESC (Example: shield icon)]"""",
+                    """"text_content"""": """"[INSERT_FEATURE_TEXT (Example: Durable & Secure Hardware)]""""
+                },
+                {
+                    """"icon_type"""": """"vector_outline"""",
+                    """"icon_description"""": """"[INSERT_ICON_DESC (Example: stylized 'M' bone icon)]"""",
+                    """"text_content"""": """"[INSERT_FEATURE_TEXT (Example: Chic, Modern Design)]""""
+                }
+            ]
+        },
+        {
+            """"id"""": """"legal_disclaimer"""",
+            """"content"""": """"[INSERT_DISCLAIMER (Example: *Always ensure a proper fit for your pet's safety and comfort.)]"""",
+            """"style"""": {
+                """"font_size"""": """"[INSERT_SIZE (Example: small)]"""",
+                """"weight"""": """"light"""",
+                """"opacity"""": 0.6,
+                """"position_coords"""": {
+                    """"x"""": """"5%"""",
+                    """"y"""": """"95%""""
+                }
+            }
+        }
+    ]
+}""","Square 1:1 e-commerce infographic product image. Flat solid brand blue background (#CBE4E8), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier reference image(s) as the exact product source. Reproduce the product's shape, proportions, buttons, screen, display readout, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference. Do not add any text, logos, patterns, or decorative elements onto the product itself beyond what appears in the supplied reference image. The product is the only fixed real-world object in the scene; everything else (background, hands, icons, layout, lighting) is generated fresh per this brief.
+
+TEXT CLEARANCE LOCK (non-negotiable): The product and both hands must never overlap, cross, or cut off any headline text, icon, or feature list copy. All text and icons in the left-hand feature stack must remain fully visible and uncropped. Hands and product occupy the right side and bottom-right of frame only; if any part of the pose would encroach on the left-column text zone, shift the product/hands further right or lower to guarantee zero collision.
+
+LAYOUT: Asymmetrical balance. Left column: headline + vertical feature stack. Right side, bottom-aligned: product held in hands.
+
+HEADLINE: Bold large Nunito, brand dark green (#14413C), left-aligned, top of frame: ""{{copy.headline}}""
+
+FEATURE STACK: Vertical list below the headline, left-aligned, medium gap spacing between each row. Four rows, each with a simple rounded-thick line icon (single consistent stroke weight, soft rounded terminals, no fine detail, colour #14413C, matching the Alivio+ logo's organic curve style) followed by feature text in Nunito, brand dark green (#14413C):
+- Icon: ""{{copy.icon_1_description}}"" — Text: ""{{copy.feature_1_text}}""
+- Icon: ""{{copy.icon_2_description}}"" — Text: ""{{copy.feature_2_text}}""
+- Icon: ""{{copy.icon_3_description}}"" — Text: ""{{copy.feature_3_text}}""
+- Icon: ""{{copy.icon_4_description}}"" — Text: ""{{copy.feature_4_text}}""
+
+PRODUCT + HANDS: Bottom-right quadrant, bottom-aligned. Primary hand enters from bottom-right, gently holding/cupping the reference product, positioned so the screen/display and label are visible. Secondary hand enters from top-right, fingers interacting with a product feature (e.g. attaching an electrode pad or wire), positioned above and slightly overlapping the primary hand's grip — natural, believable two-hand interaction. Soft natural lighting, no harsh studio glow, soft grounding shadow beneath the hands only, not on the background.
+
+FOOTER: Small Nunito legal disclaimer text, brand dark green (#14413C), reduced opacity, bottom-left aligned: ""{{copy.legal_disclaimer}}""
+
+STYLE: Clean, minimal, reassuring wellness-brand aesthetic. No clutter, no extra props beyond the product/hands/icons, no colours beyond brand blue background / brand dark green text and icons / the product's own true-to-reference colouring / natural skin tone on hands.
+
+NEGATIVE PROMPT: em dashes in any copy, product or hands overlapping text or icons, cropped or cut-off feature text, more than two hands, mismatched or inconsistent hand skin tones between the two hands, icon line weight inconsistent between the four icons, thin/fine-detail icons, filled/solid icons, reimagined or restyled product, invented product text or logos, product recoloured from reference, product shape or display readout inconsistent with reference image, background colour other than #CBE4E8, text/icon colour other than #14413C, gradient background, drop shadow on text
+
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm","Copy placeholders: {{copy.headline}} · {{copy.icon_1_description}} {{copy.feature_1_text}} (repeat ×4) · {{copy.legal_disclaimer}}",""
+"","","{
+  ""template_name"": ""Grid_Lifestyle_Benefit_Showcase_Customizable"",
+  ""meta"": {
+    ""dimensions"": {
+      ""width"": 2000,
+      ""height"": 2000,
+      ""units"": ""px""
+    },
+    ""format"": ""Grid 2x2"",
+    ""background_default"": ""[INSERT HEX CODE OR RGB (e.g: RGB 18, 18, 18)]""
+  },
+  ""global_variables"": {
+    ""user_uploaded_product_image"": ""[UPLOAD IMAGE FILE (e.g: my_product.png)]"",
+    ""product_name"": ""[INSERT PRODUCT NAME (e.g: Focus Capsules)]"",
+    ""product_type"": ""[INSERT PRODUCT DESCRIPTION (e.g: Black Supplement Bottle)]"",
+    ""brand_name"": ""[INSERT BRAND NAME (e.g: ANOO)]"",
+    ""primary_brand_color"": ""[INSERT HEX CODE (e.g: #D4AF37)]"",
+    ""secondary_text_color"": ""[INSERT HEX CODE (e.g: #000000)]"",
+    ""accent_text_color"": ""[INSERT HEX CODE (e.g: #FFFFFF)]"",
+    ""background_color_blocks"": ""[INSERT HEX CODE (e.g: #D4AF37)]"",
+    ""font_family"": ""[INSERT FONT STYLE (e.g: Sans-serif, Geometric, Bold)]""
+  },
+  ""layout_structure"": {
+    ""quadrant_1_top_left"": {
+      ""type"": ""graphic_text_block"",
+      ""background_color"": ""{background_color_blocks}"",
+      ""content"": {
+        ""logo_placement"": {
+          ""position"": ""top_center"",
+          ""size"": ""medium-small"",
+          ""content"": ""{brand_name} Logo"",
+          ""color"": ""[INSERT HEX CODE (e.g: #000000)]""
+        },
+        ""headline_text"": {
+          ""text"": ""[INSERT HEADLINE TEXT (e.g: Energy\nMotivation.)]"",
+          ""position"": ""center"",
+          ""font_size"": ""[INSERT SIZE (e.g: extra-large)]"",
+          ""font_weight"": ""heavy_bold"",
+          ""color"": ""{secondary_text_color}"",
+          ""alignment"": ""center"",
+          ""line_height"": ""tight""
+        }
+      }
+    },
+    ""quadrant_2_top_right"": {
+      ""type"": ""image_generation_block"",
+      ""prompt_instruction"": ""Photorealistic lifestyle photography. Asian woman with dark hair, wearing a black sleeveless tank top. Setting: Indoors, bedroom with a dark grey headboard and beige walls in background. Pose: She is balancing the {user_uploaded_product_image} bottle directly on top of her head, eyes closed, laughing/smiling widely. Hands are raised framing the bottle but not touching it. Lighting: Soft indoor ambient light. Integration: Ensure the {product_type} casts a realistic contact shadow onto her hair and reflects the soft room lighting to blend naturally."",
+      ""subject"": ""Asian woman in black tank top"",
+      ""action"": ""Balancing product on head"",
+      ""product_integration"": ""{user_uploaded_product_image}"",
+      ""lighting"": ""Soft indoor, contact shadows on hair""
+    },
+    ""quadrant_3_bottom_left"": {
+      ""type"": ""image_generation_block"",
+      ""prompt_instruction"": ""Photorealistic lifestyle photography. Man with dark curly hair and tan skin, wearing a light pink t-shirt. Setting: Bright modern kitchen with white subway tile backsplash and window light. Pose: Smiling confidently at the camera, holding two {user_uploaded_product_image} bottles, one in each hand, presented forward towards the lens. Lighting: Bright natural daylight coming from the window. Integration: The {product_type} should show realistic specular highlights from the window light and cast subtle shadows on his hands."",
+      ""subject"": ""Curly haired man in pink t-shirt"",
+      ""action"": ""Holding products forward"",
+      ""product_integration"": ""{user_uploaded_product_image} (x2)"",
+      ""lighting"": ""Natural window daylight, glossy reflections on bottle""
+    },
+    ""quadrant_4_bottom_right"": {
+      ""type"": ""graphic_text_block"",
+      ""background_color"": ""{background_color_blocks}"",
+      ""content"": {
+        ""benefit_text"": {
+          ""text"": ""[INSERT BENEFIT TEXT (e.g: Sharpen\nyour mind\nwith clean\nenergy and\nintense\nfocus.)]"",
+          ""position"": ""center"",
+          ""font_size"": ""[INSERT SIZE (e.g: medium-large)]"",
+          ""font_weight"": ""bold"",
+          ""color"": ""{secondary_text_color}"",
+          ""alignment"": ""center"",
+          ""line_height"": ""1.2""
+        }
+      }
+    }
+  }
+}","Square 1:1 e-commerce infographic, 2x2 grid layout, no gaps between quadrants.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image as the exact product source in both lifestyle quadrants. Reproduce the product's shape, proportions, buttons, screen, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference. Do not add any text, logos, patterns, or decorative elements onto the product itself beyond what appears in the supplied reference image.
+
+MODEL LOCK (non-negotiable): Use the attached model reference image as the exact person in both quadrant 2 and quadrant 3 — the same person in both. Do not generate, reimagine, or substitute a different face, body, or features. Preserve her face, skin tone, hair, and proportions exactly as shown in the reference image. Wardrobe and pose change between the two quadrants (different outfit, different setting per the direction below), but it is the same person, matched to the attached reference.
+
+TEXT CLEARANCE LOCK (non-negotiable): Text quadrants must never have any part of a lifestyle photo bleeding into them, and lifestyle quadrants must never have text overlaid on top of the model or product. Each quadrant's content stays fully contained within its own quadrant boundary with no cropping or overlap across the grid lines.
+
+QUADRANT 1 (top-left): Flat solid brand pink background (#FFC1D6), no gradient, no texture. Headline text, bold heavy extra-large Nunito, brand dark green (#14413C), centered, tight line height: ""{{copy.headline_1}}""
+
+QUADRANT 2 (top-right) — Model reference locked: Photorealistic lifestyle photography. Seated, three-quarter angle, warm genuine laugh/smile, soft lavender/pastel long-sleeve top, in a bright neutral indoor setting (soft sofa, warm ambient lighting). The reference product is worn/applied at her lower back/hip area with electrode pads visibly attached and lead wires connecting to the device, device tucked at her waistband. Soft natural indoor lighting, realistic contact shadow where the product touches fabric and skin.
+
+QUADRANT 3 (bottom-left) — Model reference locked: Photorealistic lifestyle photography. Standing, warm direct-to-camera genuine smile, soft pink zip-up top (different outfit from quadrant 2), in a bright naturally-lit room with a window in the background. Holding the reference product device in one hand at chest height with the screen facing camera, holding one electrode pad in her other hand. Bright natural window daylight, soft realistic shadow on hands.
+
+QUADRANT 4 (bottom-right): Flat solid brand pink background (#FFC1D6), no gradient, no texture. Benefit text, bold large Nunito, brand dark green (#14413C), centered, 1.2 line height: ""{{copy.benefit_text}}""
+
+STYLE: Clean, warm, reassuring wellness-brand aesthetic across all four quadrants. Genuine, relatable expressions — not overly posed or stock-photo stiff. No colours beyond brand pink text-block background / brand dark green text / natural skin tones and wardrobe / the product's own true-to-reference colouring in the lifestyle quadrants.
+
+NEGATIVE PROMPT: text overlaid on lifestyle photo quadrants, lifestyle imagery bleeding into text quadrants, different person or inconsistent face between quadrant 2 and quadrant 3, face/features not matching attached model reference, reimagined or restyled product, invented product text or logos, product recoloured from reference, product shape inconsistent with reference image, stiff or artificial-looking poses, exaggerated stock-photo expressions, background colour other than #FFC1D6 in text quadrants, text colour other than #14413C, gradient background in text quadrants, mismatched lighting direction between quadrants
+
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm"," Shopify's native product object uses weight, height, width, length, 1× product reference image + 1× Michelle model reference image",""
+"","","{
+  ""template_info"": {
+    ""name"": ""Amazon_feature_trio_layout"",
+    ""version"": ""2.0"",
+    ""description"": ""Alivio Plus TENS Unit — Feature Trio Layout""
+  },
+  ""canvas_specs"": {
+    ""width"": 2000,
+    ""height"": 2000,
+    ""aspect_ratio"": ""1:1"",
+    ""color_space"": ""RGB""
+  },
+  ""global_theme"": {
+    ""background_color"": ""#cbe4e8"",
+    ""panel_background_color"": ""#ffffff"",
+    ""font_family"": ""Nunito"",
+    ""primary_text_color"": ""#14413c"",
+    ""secondary_text_color"": ""#14413c""
+  },
+  ""user_variables"": {
+    ""assets"": {
+      ""product_image_path"": ""TENS_REF.PNG""
+    },
+    ""product_name"": ""Alivio Plus TENS Unit"",
+    ""product_description"": ""Compact rechargeable TENS device for targeted, medicine-free pain relief"",
+    ""sample_image_style"": ""Realistic lifestyle photography, soft studio lighting, clean wellness aesthetic, warm neutral tones"",
+    ""reference_image_note"": ""CRITICAL: All product visuals must use TENS_REF.PNG as the exact source. Do not generate or reimagine the product. All people must use OWNER_REF.PNG as the exact source. Do not generate or substitute people.""
+  },
+  ""layout_structure"": {
+    ""header"": {
+      ""text_content"": ""Targeted Relief.\nOn Your Terms."",
+      ""position"": ""top_center"",
+      ""font_size_category"": ""very_large"",
+      ""font_weight"": ""bold"",
+      ""font_family"": ""Nunito"",
+      ""alignment"": ""center"",
+      ""color_ref"": ""#14413c""
+    },
+    ""grid_container"": {
+      ""type"": ""grid"",
+      ""rows"": 2,
+      ""columns"": 2,
+      ""gap"": ""medium""
+    },
+    ""panels"": [
+      {
+        ""id"": ""panel_1"",
+        ""position"": ""row_1_left"",
+        ""shape"": ""square_rounded"",
+        ""corner_radius"": ""40px"",
+        ""background_ref"": ""#ffffff"",
+        ""text_overlay"": {
+          ""content"": ""Wear it anywhere"",
+          ""position"": ""top_left"",
+          ""padding"": ""30px"",
+          ""font_size_category"": ""medium"",
+          ""font_weight"": ""bold"",
+          ""font_family"": ""Nunito"",
+          ""color_ref"": ""#14413c""
+        },
+        ""image_prompt"": ""Photorealistic lifestyle photography. Close-up shot of a person's lower back or shoulder — soft warm skin, relaxed posture. The Alivio Plus TENS device from TENS_REF.PNG is attached directly to the skin with two circular adhesive electrode pads, lead wires draping naturally downward. The device is clearly visible and identifiable. Use TENS_REF.PNG as the exact product reference — do not reimagine or substitute. Lighting: soft diffused studio light with gentle skin highlights. Background: blurred neutral warm interior — couch or bed. Mood: calm, comfortable, everyday relief.""
+      },
+      {
+        ""id"": ""panel_2"",
+        ""position"": ""row_1_right"",
+        ""shape"": ""square_rounded"",
+        ""corner_radius"": ""40px"",
+        ""background_ref"": ""#ffffff"",
+        ""text_overlay"": {
+          ""content"": ""Simple to use"",
+          ""position"": ""bottom_center"",
+          ""padding"": ""30px"",
+          ""font_size_category"": ""medium"",
+          ""font_weight"": ""bold"",
+          ""font_family"": ""Nunito"",
+          ""color_ref"": ""#14413c""
+        },
+        ""image_prompt"": ""Photorealistic studio product photography. An open hand — relaxed, palm facing up, soft natural skin — cradling the Alivio Plus TENS device from TENS_REF.PNG. The front face of the device is angled clearly toward the camera so the controls and label are visible. One circular electrode pad rests alongside the device in the same palm. Use TENS_REF.PNG as the exact product reference — do not reimagine or substitute. Lighting: bright clean studio light from above, soft shadow beneath the hand. Background: pure white or very light neutral. Mood: clean, minimal, approachable.""
+      },
+      {
+        ""id"": ""panel_3"",
+        ""position"": ""row_2_full_width"",
+        ""shape"": ""rectangle_rounded"",
+        ""corner_radius"": ""40px"",
+        ""background_ref"": ""#ffffff"",
+        ""text_overlay"": {
+          ""content"": ""Adjustable intensity.\nYour comfort, your control."",
+          ""position"": ""center_left"",
+          ""padding"": ""50px"",
+          ""font_size_category"": ""medium_large"",
+          ""font_weight"": ""bold"",
+          ""font_family"": ""Nunito"",
+          ""color_ref"": ""#14413c""
+        },
+        ""image_prompt"": ""Photorealistic lifestyle photography. Use female subject from OWNER_REF.PNG as the exact person — do NOT generate or reimagine this person, preserve her face, skin tone, hair and features exactly. Setting: Bright, airy home interior — sitting on a couch or at a kitchen bench, soft natural window light. Pose: Subject is relaxed and at ease, glancing down at the Alivio Plus TENS device from TENS_REF.PNG which is held in one hand with her thumb resting on the control button, adjusting the intensity. Expression is calm and confident. The device must be composited directly from TENS_REF.PNG — do not reimagine or substitute. Lighting: soft natural daylight from the side, warm and clean. Mood: everyday calm, in control, at-home wellness."",
+        ""sticker_overlay"": {
+          ""enabled"": true,
+          ""content"": ""4 intensity levels"",
+          ""color"": ""#ffc1d6"",
+          ""text_color"": ""#14413c"",
+          ""font_family"": ""Nunito"",
+          ""shape"": ""rounded_rectangle_with_arrow"",
+          ""position"": ""top_right_of_product""
+        }
+      }
+    ]
+  }
+} Example of the design we are trying to recreate is attatched ","Square 1:1 e-commerce infographic. Flat solid brand blue background (#CBE4E8), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image as the exact product source in every panel. Reproduce the product's shape, proportions, buttons, screen, display readout, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference. Do not add any text, logos, patterns, or decorative elements onto the product itself beyond what appears in the supplied reference image.
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render the product at true scale relative to any hand, body part, or human in frame per the Product Specs block below. Use average adult hand length (~18cm palm-to-fingertip) as the scale reference where a hand is present. The product must never appear oversized, undersized, or disproportionate to the person holding/wearing it.
+
+MODEL LOCK (non-negotiable, panel 3 only): Use the attached model reference image as the exact person — do not generate, reimagine, or substitute a different face, body, or features. Preserve her face, skin tone, hair, and proportions exactly as shown in the reference image.
+
+TEXT CLEARANCE LOCK (non-negotiable): No panel image, product, hand, or person may overlap, cross, or cut off any header text, panel label, or sticker callout text. All text must remain fully visible within its own padded zone in every panel.
+
+LAYOUT: 2000x2000, header top-center, below it a grid: row 1 = two square rounded panels (40px corner radius) side by side with medium gap; row 2 = one full-width rounded rectangle panel (40px corner radius). All panels sit on white background (#FFFFFF) inside the brand blue canvas background.
+
+HEADER: Bold very-large Nunito, brand dark green (#14413C), centered, two lines: ""{{copy.header_text}}""
+
+PANEL 1 (row 1, left): White rounded panel. Photorealistic lifestyle photography — close-up of a person's lower back or shoulder, soft warm skin, relaxed posture. The reference product device is attached directly to the skin with two circular adhesive electrode pads visible, lead wires draping naturally downward, device clearly identifiable and rendered at true scale per Product Specs. Soft diffused studio light with gentle skin highlights. Background blurred neutral warm interior (couch or bed). Calm, comfortable, everyday-relief mood. Text overlay top-left, padded 30px, bold medium Nunito, brand dark green (#14413C): ""{{copy.panel_1_label}}""
+
+PANEL 2 (row 1, right): White rounded panel. Photorealistic studio product photography — an open relaxed hand, palm up, soft natural skin, cradling the reference product device with front face angled toward camera so controls and label are clearly visible, device rendered at true scale relative to the hand per Product Specs. One circular electrode pad rests alongside the device in the same palm. Bright clean studio light from above, soft shadow beneath the hand. Pure white/very light neutral background. Clean, minimal, approachable mood. Text overlay bottom-center, padded 30px, bold medium Nunito, brand dark green (#14413C): ""{{copy.panel_2_label}}""
+
+PANEL 3 (row 2, full width) — Model reference locked: White rounded panel. Photorealistic lifestyle photography — the attached model reference person, relaxed and at ease, seated on a couch or at a kitchen bench in a bright airy home interior with soft natural window light. She glances down at the reference product device held in one hand, thumb resting on the control button as if adjusting intensity, device rendered at true scale relative to her hand per Product Specs, calm confident expression. Soft natural daylight from the side, warm and clean. Everyday-calm, in-control, at-home wellness mood. Text overlay center-left, padded 50px, bold medium-large Nunito, brand dark green (#14413C), two lines: ""{{copy.panel_3_headline}}"". Sticker callout: rounded rectangle with small pointer arrow, positioned top-right of the product, solid brand pink fill (#FFC1D6), bold Nunito text in brand dark green (#14413C): ""{{copy.sticker_text}}""
+
+STYLE: Clean, warm, reassuring wellness-brand aesthetic across all panels. No colours beyond brand blue canvas background / white panels / brand pink sticker / brand dark green text / natural skin tones and wardrobe / the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: product scale inconsistent with stated Product Specs, product too large or too small relative to hand/body, text overlapping product/hand/person, cropped or cut-off text, sticker overlapping product or text, face/features not matching attached model reference in panel 3, reimagined or restyled product, invented product text or logos, product recoloured from reference, product shape or display readout inconsistent with reference image, sharp square panel corners (must be 40px rounded), canvas background colour other than #CBE4E8, panel background other than #FFFFFF, sticker colour other than #FFC1D6, text colour other than #14413C, gradient background
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","Attached references needed for this generation: 1× product reference image + 1× Michelle model reference image (panel 3 only)
+Copy placeholders: {{copy.header_text}} · {{copy.panel_1_label}} · {{copy.panel_2_label}} · {{copy.panel_3_headline}} · {{copy.sticker_text}}",""
+"","","""{
+    """"template_info"""": {
+        """"name"""": """"amazon_Feature_Highlight_Customizable_Blank"""",
+        """"version"""": """"1.5"""",
+        """"description"""": """"Empty template for Top-anchored typography with rich-text highlighting and bottom-cropped product placement.""""
+    },
+    """"canvas_specs"""": {
+        """"width"""": 2000,
+        """"height"""": 2000,
+        """"background_color_hex"""": """"[ENTER_HEX_CODE] (e.g., #006884)"""",
+        """"note"""": """"Set your main background color above.""""
+    },
+    """"user_input_variables"""": {
+        """"brand_theme"""": {
+            """"background_fill_color"""": """"[ENTER_HEX_CODE] (e.g., #006884)"""",
+            """"primary_text_color"""": """"[ENTER_HEX_CODE] (e.g., #FFFFFF for white text)"""",
+            """"accent_text_color"""": """"[ENTER_HEX_CODE] (e.g., #FFC425 for highlight color)""""
+        },
+        """"product"""": {
+            """"image_source"""": """"[UPLOAD_IMAGE_FILENAME] (e.g., my_product_bottle.png)"""",
+            """"scaling"""": """"[ENTER_PERCENTAGE] (e.g., 90%)"""",
+            """"note"""": """"Upload full image. Template will automatically crop the bottom 35%.""""
+        },
+        """"content"""": {
+            """"line_1_segments"""": [
+                {
+                    """"text"""": """"[ENTER_TEXT_PART_1]"""",
+                    """"color_type"""": """"accent""""
+                },
+                {
+                    """"text"""": """"[ENTER_TEXT_PART_2]"""",
+                    """"color_type"""": """"primary""""
+                }
+            ],
+            """"line_2_segments"""": [
+                {
+                    """"text"""": """"[ENTER_TEXT_PART_1]"""",
+                    """"color_type"""": """"primary""""
+                },
+                {
+                    """"text"""": """"[ENTER_TEXT_PART_2]"""",
+                    """"color_type"""": """"accent""""
+                }
+            ],
+            """"line_3_segments"""": [
+                {
+                    """"text"""": """"[ENTER_MAIN_HEADLINE_PART_1]"""",
+                    """"color_type"""": """"accent""""
+                },
+                {
+                    """"text"""": """"[ENTER_MAIN_HEADLINE_PART_2]"""",
+                    """"color_type"""": """"primary""""
+                }
+            ]
+        }
+    },
+    """"layout_structure"""": {
+        """"text_group_top"""": {
+            """"position_type"""": """"absolute_anchor"""",
+            """"anchor_location"""": """"top_center"""",
+            """"margin_top_from_canvas_edge"""": """"100px"""",
+            """"inter_line_spacing"""": """"1.2"""",
+            """"elements"""": [
+                {
+                    """"id"""": """"intro_line"""",
+                    """"type"""": """"rich_text_row"""",
+                    """"segments"""": """"user_input_variables.content.line_1_segments"""",
+                    """"font_size_category"""": """"medium"""",
+                    """"font_weight"""": """"regular""""
+                },
+                {
+                    """"id"""": """"emphasis_line"""",
+                    """"type"""": """"rich_text_row"""",
+                    """"segments"""": """"user_input_variables.content.line_2_segments"""",
+                    """"font_size_category"""": """"medium_large"""",
+                    """"font_weight"""": """"bold"""",
+                    """"margin_top"""": """"20px""""
+                },
+                {
+                    """"id"""": """"main_headline"""",
+                    """"type"""": """"rich_text_row"""",
+                    """"segments"""": """"user_input_variables.content.line_3_segments"""",
+                    """"font_size_category"""": """"large"""",
+                    """"font_weight"""": """"extra_bold"""",
+                    """"margin_top"""": """"40px""""
+                }
+            ]
+        },
+        """"product_image_layer"""": {
+            """"source"""": """"user_input_variables.product.image_source"""",
+            """"position_x"""": """"center"""",
+            """"position_y"""": """"bottom_anchored"""",
+            """"offset_y"""": """"0px"""",
+            """"scaling"""": """"user_input_variables.product.scaling"""",
+            """"z_index"""": """"10"""",
+            """"crop_simulation"""": {
+                """"method"""": """"vertical_overflow"""",
+                """"visible_portion"""": """"top_65_percent"""",
+                """"offset_y_calculation"""": """"push_down_until_bottom_35_percent_is_hidden""""
+            }
+        }
+    },
+    """"style_guide"""": {
+        """"font_family"""": """"[ENTER_FONT_NAME] (e.g., Montserrat, Gotham, Arial)"""",
+        """"font_size_definitions"""": {
+            """"medium"""": """"[ENTER_PIXEL_SIZE] (e.g., 65px)"""",
+            """"medium_large"""": """"[ENTER_PIXEL_SIZE] (e.g., 85px)"""",
+            """"large"""": """"[ENTER_PIXEL_SIZE] (e.g., 140px)""""
+        },
+        """"color_map"""": {
+            """"primary"""": """"user_input_variables.brand_theme.primary_text_color"""",
+            """"accent"""": """"user_input_variables.brand_theme.accent_text_color""""
+        }
+    }
+}""","Square 1:1 e-commerce infographic. Flat solid brand purple background (#E5D2EE), no gradient, no texture.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image(s) as the exact product source for every item shown. Reproduce each item's shape, proportions, buttons, screen, display readout, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, relabel, or invent any product details not visible in the reference. Do not add any text, logos, patterns, or decorative elements onto any item beyond what appears in the supplied reference image(s).
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render every item at true scale relative to each other and to the frame per the Product Specs block below. The carry case, device, electrode pads, lead wires, and charging cable must maintain correct relative proportions to one another based on their real-world dimensions — no item should appear scaled up or down independently of the others.
+
+TEXT CLEARANCE LOCK (non-negotiable): The product arrangement must never overlap, cross, or cut off any text in the top text block. Text stays fully contained in the top ~35% of frame; product arrangement is bottom-anchored and bleeds off the bottom edge of the canvas, but never rises high enough to touch or cross the lowest line of text.
+
+LAYOUT: Top-anchored text block, 100px margin from top edge, three stacked lines with tight 1.2 line-height between them, centered. Below the text, a bottom-anchored product arrangement, scaled to ~90% of canvas width, positioned so it is cropped by the bottom edge of the canvas (bottom ~35% of the arrangement extends past the frame, only the top ~65% is visible).
+
+TEXT (three lines, centered, each line can mix two colour segments):
+- Line 1, medium Nunito, regular weight: ""{{copy.line_1_part_1}}"" in brand dark green (#14413C), ""{{copy.line_1_part_2}}"" in brand dark green (#14413C)
+- Line 2, medium-large Nunito, bold weight, 20px margin above: ""{{copy.line_2_part_1}}"" in brand dark green (#14413C), ""{{copy.line_2_part_2}}"" in brand dark green (#14413C)
+- Line 3, large Nunito, extra-bold weight, 40px margin above: ""{{copy.line_3_part_1}}"" in brand dark green (#14413C), ""{{copy.line_3_part_2}}"" in brand dark green (#14413C)
+
+PRODUCT ARRANGEMENT: Bottom-anchored, centered, cropped by the bottom of the frame. Black hard-shell carry case standing upright behind the other items, handle visible at top. In front of the case: the TENS device from the reference image with screen facing camera, controls visible. To the left of the device: coiled lead wire connectors with red/black tips. Below the device: fanned stack of square electrode pads. To the right/front: a coiled charging cable. Natural soft studio lighting, no drop shadows beyond soft natural grounding shadow, no additional props.
+
+STYLE: Clean, minimal, wellness-focused product photography aesthetic. No colours beyond brand purple background / brand dark green text / the products' own true-to-reference colouring (including the black case).
+
+NEGATIVE PROMPT: product scale inconsistent with stated Product Specs, items disproportionate to one another, product arrangement overlapping or touching text, text cropped or obscured, reimagined or restyled product, invented product text or logos, product recoloured from reference, product shapes inconsistent with reference image, oval or circular electrode pads if reference shows square, background colour other than #E5D2EE, text colour other than #14413C, gradient background, drop shadows beneath products beyond soft natural grounding shadow
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","Copy placeholders filled with example values from your reference image: {{copy.line_1_part_1}} = ""Rechargable"" · {{copy.line_1_part_2}} = ""tens unit"" · {{copy.line_2_part_1}} = ""Portable pain"" · {{copy.line_2_part_2}} = ""support"" · {{copy.line_3_part_1}} = ""medicine free"" · {{copy.line_3_part_2}} = ""relief""",""
+"","","{
+  ""system_name"": ""ucg_lifestyle_environment_set"",
+  ""version"": ""1.1"",
+  ""description"": ""Reusable visual system for real-world lifestyle/UCG-in-use product photography. Product-agnostic, scene-agnostic — new scenes and products slot into this same structure."",
+  ""canvas_specs"": { ""width"": 2000, ""height"": 2000, ""aspect_ratio"": ""1:1"" },
+  ""core_aesthetic"": {
+    ""environment_palette"": ""beige, warm neutral, natural wood, soft cream — the room/furniture itself is never brand-coloured"",
+    ""brand_accent_rule"": ""brand colour appears ONLY as one deliberate accent placement against the neutral environment — never as a wall colour, never as furniture colour"",
+    ""realism_note"": ""this must read as a real, lived-in home/space, not a branded showroom — avoid overly styled or matchy-matchy arrangements""
+  },
+  ""colour_mode"": {
+    ""rule"": ""Exactly ONE brand pastel (blue #CBE4E8, pink #FFC1D6, or purple #E5D2EE) appears once in frame, almost always on the person's clothing as the hero accent. No other brand colour present anywhere else in the scene."",
+    ""selection"": ""{{Airtable.accent_colour}} — pulled per-product/per-generation from Airtable field; if field is blank, default to brand pink""
+  },
+  ""model_lock"": {
+    ""instruction"": ""generate with model in reference images attached, OR generic diverse UCG model if no specific reference attached"",
+    ""diversity_rule"": ""rotate skin tone/ethnicity across a generated set, consistent with the hands_product_closeup_set diversity approach — do not repeat the same skin tone across multiple images in the same batch""
+  },
+  ""product_lock"": {
+    ""source"": ""attached supplier reference image(s)"",
+    ""rule"": ""exact product source — do not redesign, restyle, recolour, relabel, or invent any detail not visible in the reference. Product usage/wear method (worn on body, held, sitting nearby) should be contextually appropriate to what the product actually is and how Airtable copy describes its use — infer naturally rather than forcing a fixed pose across unrelated product types.""
+  },
+  ""product_dimension_lock"": {
+    ""rule"": ""render at true scale relative to the person/environment"",
+    ""fields"": {
+      ""weight"": ""{{Airtable.weight}}"", ""height"": ""{{Airtable.height}}"",
+      ""width"": ""{{Airtable.width}}"", ""length"": ""{{Airtable.length}}""
+    }
+  },
+  ""scene_library"": {
+    ""lounge"": ""soft neutral sofa, natural window light, coffee table with everyday objects (book, mug, plant), relaxed seated or reclined pose"",
+    ""bedroom"": ""neutral bedding, soft morning or evening light, relaxed pose (sitting on bed edge, propped against pillows), calm/restful mood"",
+    ""kitchen"": ""warm neutral kitchen (wood/stone tones), natural daylight, standing or leaning against counter, everyday domestic activity nearby (coffee, prep)"",
+    ""bathroom"": ""soft neutral tile/stone tones, warm light, self-care mood, toiletries/towel as natural neutral props"",
+    ""deck_outdoor"": ""natural wood deck or outdoor neutral furniture, soft daylight, plants/greenery as natural (non-brand) colour, relaxed outdoor lounging pose"",
+    ""on_the_go_cafe"": ""neutral cafe interior or outdoor cafe table, natural daylight, seated pose, coffee cup and personal bag/device as natural props"",
+    ""scene_selection"": ""{{Airtable.scene_type}} — pulled per generation from Airtable field""
+  },
+  ""lighting"": ""soft natural daylight throughout, warm and realistic, never studio-flat — matches genuine ambient light for the scene type selected"",
+  ""text_overlay"": { ""present"": false }
+}","Square 2000x2000 lifestyle UCG-in-use photography. Real, lived-in home lounge setting — soft neutral beige sofa, natural window light, warm cream cushion, wooden side table. This is a genuine home environment, not a branded showroom — neutral, natural, realistic.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image as the exact product source. Reproduce shape, proportions, controls, screen, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, or invent any detail not visible in the reference.
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render the product at true scale relative to the person and environment per the Product Specs block below.
+
+MODEL LOCK (non-negotiable): Generate with model in reference images attached, or a generic diverse UCG model if no reference attached. Warm, natural, relaxed expression — softly looking off to the side, unposed and candid rather than direct-to-camera commercial.
+
+COLOUR MODE (non-negotiable): Exactly one brand pastel appears in this frame: {{Airtable.accent_colour}} (e.g. brand pink #FFC1D6), worn as the person's clothing — the hero accent. This is the only brand-coloured element in the scene. All other surfaces (sofa, cushion, table, floor, walls) remain neutral beige/cream/warm wood tones. No other brand pastel present anywhere else in frame.
+
+COMPOSITION: Seated on the sofa, relaxed three-quarter angle, one hand resting naturally in lap, reference product placed on the wooden side table beside a teacup and an open book, electrode pads and lead wires visible connecting from the shoulder/upper back area down to the device on the table. Soft natural window light from the side, warm and gentle, realistic ambient shadows.
+
+STYLE: Warm, candid, genuine lifestyle photography — soft natural imperfection, not overly polished commercial styling. No clutter beyond natural everyday objects (book, cup, cushion). No colours beyond the neutral beige/cream/wood environment, the single brand pastel accent, natural skin/hair tones, and the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: more than one brand pastel in frame, brand colour on walls or large furniture, overly styled/showroom aesthetic, stiff or commercial-posed expression, product recoloured or restyled from reference, invented product details, product scale inconsistent with stated Product Specs, harsh studio lighting, text overlays, background colour drift from neutral beige/cream/wood palette
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""
+"","","","Square 2000x2000 lifestyle UCG-in-use photography. Real, lived-in home office setting — neutral wood desk, soft window light, warm cream chair, natural background. This is a genuine home environment, not a branded showroom.
+
+PRODUCT LOCK (non-negotiable): Use the attached supplier product reference image as the exact product source. Reproduce shape, proportions, controls, screen, ports, label text, and finish EXACTLY as shown in the reference — do not redesign, restyle, recolour, or invent any detail not visible in the reference.
+
+PRODUCT DIMENSION LOCK (non-negotiable): Render the product at true scale relative to the person per the Product Specs block below.
+
+MODEL LOCK (non-negotiable): Generate with model in reference images attached, or a generic diverse UCG model if no reference attached. Natural, focused, working posture — genuinely absorbed in the laptop task, not posed for camera. Shown from behind/side angle, face partially or fully turned away, candid documentary feel.
+
+COLOUR MODE (non-negotiable): Exactly one brand pastel appears in this frame: {{Airtable.accent_colour}} (e.g. brand blue #CBE4E8), worn as the person's clothing — the hero accent. This is the only brand-coloured element in the scene. All other surfaces (desk, chair, walls, notebook, mug) remain neutral beige/cream/warm wood tones. No other brand pastel present anywhere else in frame.
+
+COMPOSITION: Seated at the desk from behind/side angle, one hand typing on a laptop, reference product worn at the lower back/hip with electrode pads and lead wires visible connecting up under the top, device tucked at the waistband. Natural window light from the side, warm and candid, realistic ambient shadow.
+
+STYLE: Warm, candid, genuine lifestyle documentary photography — natural, slightly imperfect, not overly polished commercial styling. No colours beyond the neutral beige/cream/wood environment, the single brand pastel accent, natural skin/hair tones, and the product's own true-to-reference colouring.
+
+NEGATIVE PROMPT: more than one brand pastel in frame, brand colour on walls or large furniture, overly styled/showroom aesthetic, stiff or commercial-posed expression, product recoloured or restyled from reference, invented product details, product scale inconsistent with stated Product Specs, harsh studio lighting, text overlays, background colour drift from neutral beige/cream/wood palette
+
+---
+PRODUCT SPECS (pull from Shopify/Airtable):
+Weight: {{Airtable.weight}} — e.g. 0.18 kg
+Height: {{Airtable.height}} — e.g. 11.5 cm
+Width: {{Airtable.width}} — e.g. 6 cm
+Depth/Length: {{Airtable.length}} — e.g. 2.3 cm
+---","",""

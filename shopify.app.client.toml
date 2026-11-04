@@ -1,0 +1,57 @@
+# Shopify app configuration for Alivio Plus.
+#
+# This app lives in OUR Partner account, not a client's. Every merchant
+# installs this same app, so the permissions below are declared once, here,
+# and no merchant ever picks a scope or releases a version.
+#
+# After ANY change to this file, run:
+#
+#   npx shopify app deploy
+#
+# An edited file that has not been deployed changes NOTHING. That is the exact
+# trap that cost days on the client's own app: scopes saved as a draft, an
+# install that succeeded, and a token that could do nothing at all.
+#
+# `shopify app config link` REWRITES this file from the app's remote config and
+# then offers to release it immediately. On a fresh app that means embedded =
+# true and the CLI's own defaults. Decline that release, restore this file,
+# then deploy.
+#
+# The app MUST live in the Dev Dashboard organisation that is linked to the
+# Partner account, or "Choose distribution" never appears in Partners and the
+# app can only ever be installed by stores in its own organisation. That is why
+# this app was recreated: the first one landed in an unlinked org.
+
+client_id = "ea0bda2aa69e55b6a65c9b3ec03d0b7a"
+name = "client"
+
+# Where the app lives. Not used for sign in (we have no embedded UI), but
+# Shopify requires it and shows it to merchants.
+application_url = "https://shoplify-sigma.vercel.app"
+
+# We render nothing inside the Shopify admin. Left embedded, clicking the app
+# in a merchant's admin loads an empty frame that looks broken.
+embedded = false
+
+[access_scopes]
+# Exactly what the automation touches, and nothing more. It writes product
+# copy, uploads images, and repoints theme bindings — it has no business
+# reading orders or customers, and the tokens live on a server.
+scopes = "read_products,write_products,read_files,write_files,read_product_listings,write_product_listings,read_product_feeds,write_product_feeds,read_themes,write_themes"
+
+[auth]
+# Shopify refuses the whole install if the address it is asked to return to is
+# not on this list. Localhost is here so the flow can be exercised in
+# development against a real store.
+redirect_urls = [
+  "https://shoplify-sigma.vercel.app/api/shopify/callback",
+  "http://localhost:3005/api/shopify/callback"
+]
+
+[webhooks]
+api_version = "2026-10"
+
+[build]
+# `shopify app dev` rewrites the URLs above to a tunnel when this is true, and
+# leaves them rewritten. That would silently break the production callback.
+automatically_update_urls_on_dev = false

@@ -1,0 +1,27 @@
+import { config } from "dotenv"; config({ path: ".env.local" });
+import { readFileSync, writeFileSync, readdirSync } from "fs";
+import sharp from "sharp";
+const D = process.env.OUT!;
+const prompts = JSON.parse(readFileSync("src/lib/hub/buyer-prompts.json", "utf8"));
+const fill = (t: string) => t.replace(/\{\{\s*([^}]+?)\s*\}\}/g, () => "");
+const { generateHubImage } = await import("@/lib/hub/engines");
+const { fastGuards, soloAngle } = await import("@/lib/hub/queue");
+const { looksLikeCollage } = await import("@/lib/hub/collage-check");
+const front = readdirSync(D).find((f) => f.startsWith("B-new__angle_front."))!;
+const buf = readFileSync(`${D}/${front}`);
+const ref = `data:${front.endsWith("png") ? "image/png" : "image/jpeg"};base64,${buf.toString("base64")}`;
+const shots = ["angle_right", "angle_left", "angle_back", "detail_2"];
+const res = await Promise.all(shots.map(async (shot) => {
+  const t0 = Date.now();
+  const raw = fill(prompts[shot]);
+  const prompt = fastGuards(shot, undefined) + (shot.startsWith("angle_") ? soloAngle(raw) : raw);
+  const img: any = await generateHubImage({ prompt, referenceImageUrls: [ref], aspectRatio: "1:1", n: 1, bare: true, inlineScreen: false, shotId: shot });
+  const file = `${D}/C-chained__${shot}.${img.mimeType.includes("jpeg") ? "jpg" : "png"}`;
+  writeFileSync(file, img.bytes);
+  const flagged = await looksLikeCollage(new Uint8Array(img.bytes), img.mimeType, shot.startsWith("angle_"), true, shot.startsWith("angle_"));
+  return { shot, file, flagged, secs: Math.round((Date.now() - t0) / 1000) };
+}));
+const W = 420; const tiles: any[] = [];
+for (const [i, r] of res.entries()) tiles.push({ input: await sharp(r.file).resize(W, W, { fit: "cover" }).composite([{ input: Buffer.from(`<svg width="${W}" height="24"><rect width="${W}" height="24" fill="${r.flagged ? "#a00" : "#222"}" opacity="0.8"/><text x="6" y="17" font-size="14" fill="white" font-family="Arial">C-chained ${r.shot}${r.flagged ? " [FLAGGED]" : ""}</text></svg>`), top: 0, left: 0 }]).jpeg().toBuffer(), left: i * W, top: 0 });
+await sharp({ create: { width: res.length * W, height: W, channels: 3, background: "#fff" } }).composite(tiles).jpeg({ quality: 72 }).toFile(`${D}/_chained-sheet.jpg`);
+console.log(res.map((r) => `${r.shot}: ${r.flagged ? "FLAGGED" : "clean"} (${r.secs}s)`).join("\n"));

@@ -1,0 +1,73 @@
+name: E2E pipeline
+
+# Manual (and optional nightly) ONLY — never on push.
+#
+# This runs the real pipeline against real APIs: it scrapes a supplier page and
+# generates real images, so every run costs generation credits and takes
+# minutes. Wiring it to `push` would burn both the private-repo minutes budget
+# and the image budget on every commit. The fast typecheck+build gate in ci.yml
+# is what guards each push; this is the "does production actually work" check.
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: "How many shots to generate (1 = cheapest smoke test, 0 = full 21-shot set)"
+        required: false
+        default: "1"
+      keep:
+        description: "Keep the test product instead of deleting it"
+        type: boolean
+        required: false
+        default: false
+  # Uncomment to also run nightly:
+  # schedule:
+  #   - cron: "0 3 * * *"
+
+concurrency:
+  # Never let two E2E runs generate against the same database at once.
+  group: e2e-pipeline
+  cancel-in-progress: false
+
+jobs:
+  e2e:
+    name: scrape · enqueue · generate · verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run the pipeline as a new user would
+        env:
+          # Storage + data
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_STORAGE_BUCKET: ${{ secrets.SUPABASE_STORAGE_BUCKET }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          # Scraping
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          # Generation + copy
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ secrets.GEMINI_IMAGE_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HIGGSFIELD_API_KEY: ${{ secrets.HIGGSFIELD_API_KEY }}
+          HIGGSFIELD_SECRET: ${{ secrets.HIGGSFIELD_SECRET }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+          ENCRYPTION_KEY: ${{ secrets.ENCRYPTION_KEY }}
+          # CRITICAL: keep the runner kick local to this job. Without this the
+          # job kicks the DEPLOYED app, and production generates our test images.
+          LOCAL_MODE: "1"
+          PORT: "3000"
+          E2E_SHOTS: ${{ inputs.shots }}
+        run: |
+          npm run e2e -- ${{ inputs.keep && '--keep' || '' }}

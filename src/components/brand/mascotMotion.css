@@ -1,0 +1,106 @@
+/*
+  Flo's motion library for Alivio / TestFlow.
+*/
+
+.tf-mascot {
+  --flo-ink: var(--brand-ink, #1b4332);
+  --flo-accent: var(--brand-indigo, #4a35f0);
+  --flo-hi: var(--brand-lime, #d6e87c);
+  --flo-body: var(--brand-lavender, #e9e5fb);
+  animation: tf-m-arrive 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tf-m-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tf-m-float {
+  animation:
+    tf-m-arrive 520ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    tf-m-float 3.6s ease-in-out 520ms infinite;
+}
+
+@keyframes tf-m-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.tf-m-wave .tf-mascot-arms {
+  transform-origin: 58px 36px;
+  animation: tf-m-wave 900ms ease-in-out infinite;
+}
+
+@keyframes tf-m-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-16deg);
+  }
+  75% {
+    transform: rotate(16deg);
+  }
+}
+
+.tf-mascot-clap {
+  transform-origin: 36px 44px;
+  animation: tf-m-clap 340ms ease-in-out infinite;
+}
+
+@keyframes tf-m-clap {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.82);
+  }
+}
+
+.tf-mascot-eyes {
+  transform-origin: 36px 33px;
+  animation: tf-mascot-blink 5.2s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+}
+
+@keyframes tf-mascot-blink {
+  0%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  96.5% {
+    transform: scaleY(0.12);
+  }
+}
+
+.tf-mascot-check {
+  stroke-dasharray: 9;
+  stroke-dashoffset: 9;
+  animation: tf-mascot-tick 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tf-mascot-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-mascot,
+  .tf-m-float {
+    animation: tf-fade-in 240ms ease both;
+  }
+  .tf-mascot-eyes,
+  .tf-mascot-clap,
+  .tf-m-wave .tf-mascot-arms {
+    animation: none;
+  }
+}
