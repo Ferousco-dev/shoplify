@@ -1,0 +1,19 @@
+req_id,requirement,type,design_id,module,test_ids,status
+REQ-101,message to edited v+1,functional,DES-101;DES-109,src/lib/hub/edit-loop.ts,TC-301,verified
+REQ-102,rewrite message to precise instruction,functional,DES-102,,TC-301;TC-304,verified
+REQ-103,removals via regeneration,functional,DES-103,,TC-301(path),verified
+REQ-104,verify vs original+instruction,functional,DES-104,,TC-301,verified
+REQ-105,deterministic pixel diff check,functional,DES-105,src/lib/hub/edit-diff.ts,TC-201;TC-202;TC-203;TC-204;TC-205,verified
+REQ-106,"retry once then regen fallback, cap 3",functional,DES-101,src/lib/hub/edit-loop.ts,TC-301(attempts=3 cap held),verified
+REQ-107,per-shot edit thread,functional,DES-102;DES-106,,TC-304;TC-305,verified
+REQ-108,drift cap at 3-deep chains,functional,DES-106,,code-review,verified
+REQ-109,correction memory distillation,functional,DES-107,src/lib/hub/correction-memory.ts,TC-302,verified
+REQ-110,memory injected into prompts,functional,DES-108,,TC-303,verified
+REQ-111,memory + verdict visible in UI,functional,DES-109;DES-110,,ui-review,verified
+REQ-112,edits use existing QA/push flow,functional,DES-101,src/lib/hub/edit-loop.ts,TC-301(qaPass),verified
+NFR-101,completes in 300s,non-functional,DES-101,src/lib/hub/edit-loop.ts,TC-301(124s),verified
+NFR-102,spend cap 3 image + 3 text calls,non-functional,DES-101,src/lib/hub/edit-loop.ts,TC-301(3 calls),verified
+NFR-103,fail closed on unverifiable,non-functional,DES-104,,TC-204;code-review,verified
+NFR-104,no em/en dashes client-visible,non-functional,DES-110,,selftest dash checks,verified
+DOM-101,claims screen gates instructions+memory,domain,DES-102;DES-107,,code-review,verified
+DOM-102,no personal data in memory,domain,DES-107,src/lib/hub/correction-memory.ts,code-review,verified

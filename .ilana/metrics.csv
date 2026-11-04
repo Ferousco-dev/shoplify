@@ -1,0 +1,10 @@
+metric_id,name,value,unit,at
+MET-001,edit turn latency,124,seconds,2026-08-29
+MET-002,edit turn latency turn2,123,seconds,2026-08-29
+MET-003,image calls per edit turn,3,calls,2026-08-29
+MET-004,edit verification pass rate,2/2,turns,2026-08-29
+MET-005,unit test cases,34,cases,2026-08-29
+MET-006,live system checks,5,cases,2026-08-29
+MET-007,edit turn latency post-CR-001,54,seconds,2026-08-29
+MET-008,image calls per edit turn post-CR-001,2,calls,2026-08-29
+MET-009,i2i first-race win,yes,boolean,2026-08-29

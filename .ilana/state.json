@@ -1,0 +1,32 @@
+{
+  "ilana_version": "1.0.0",
+  "project": "alivio-hub-edit-loop",
+  "mode": "FLEET",
+  "phase": "done",
+  "gate": "G8",
+  "agent": null,
+  "process_style": "agile",
+  "rigour": 3,
+  "open": [
+    "CR-001"
+  ],
+  "overrides": [
+    {
+      "gate": "G3",
+      "reason": "interface delta is one panel on an existing page; UI-### items folded into the design description",
+      "at": "2026-08-29"
+    }
+  ],
+  "counters": {
+    "REQ": 12,
+    "NFR": 4,
+    "DOM": 2,
+    "DES": 10,
+    "TC": 39,
+    "DEF": 0,
+    "CR": 1,
+    "DEC": 4,
+    "RSK": 3
+  },
+  "attempts": {}
+}
