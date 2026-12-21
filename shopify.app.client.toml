@@ -22,7 +22,7 @@
 # app can only ever be installed by stores in its own organisation. That is why
 # this app was recreated: the first one landed in an unlinked org.
 
-client_id = "ea0bda2aa69e55b6a65c9b3ec03d0b7a"
+client_id = "....."
 name = "client"
 
 # Where the app lives. Not used for sign in (we have no embedded UI), but
