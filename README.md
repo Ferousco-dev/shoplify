@@ -1,6 +1,3 @@
-> **Note:** this is a fresh repository with clean history, created 2026-11-04. The previous history
-> contained hidden malicious code and is archived privately as `shoplify-DANGER`. Do not use that one.
-
 # Shoplify
 
 Shoplify is an AI-powered product listing generator for Shopify.
